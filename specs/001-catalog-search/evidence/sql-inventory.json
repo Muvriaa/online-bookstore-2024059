@@ -1,0 +1,400 @@
+{
+  "state": ".wrangler/catalog-sql-20261125",
+  "extreme": ".wrangler/catalog-extreme-20261125",
+  "negatives": [
+    [
+      "category-pk",
+      "INSERT INTO categories(id,name) VALUES (1,'Duplicate')"
+    ],
+    [
+      "book-pk",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock,id) VALUES (1,'9780000000090','Fixture','Verifier','',0,0,1);"
+    ],
+    [
+      "unused-trigger",
+      "UPDATE categories SET id=101 WHERE id=4"
+    ],
+    [
+      "book-trigger",
+      "UPDATE books SET id=101 WHERE id=1"
+    ],
+    [
+      "referenced-trigger",
+      "UPDATE categories SET id=101 WHERE id=1"
+    ],
+    [
+      "referenced-delete",
+      "DELETE FROM categories WHERE id=1"
+    ],
+    [
+      "multi-fk",
+      "UPDATE books SET title='Must not persist',category_id=999999 WHERE id=1"
+    ],
+    [
+      "multi-unique",
+      "UPDATE books SET title='Must not persist',isbn='9780000000012' WHERE id=1"
+    ],
+    [
+      "category_id-insert-0",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (NULL,'9780000000090','Fixture','Verifier','',0,0);"
+    ],
+    [
+      "category_id-update-0",
+      "UPDATE books SET category_id=NULL WHERE id=1"
+    ],
+    [
+      "category_id-insert-1",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (0,'9780000000090','Fixture','Verifier','',0,0);"
+    ],
+    [
+      "category_id-update-1",
+      "UPDATE books SET category_id=0 WHERE id=1"
+    ],
+    [
+      "category_id-insert-2",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (-1,'9780000000090','Fixture','Verifier','',0,0);"
+    ],
+    [
+      "category_id-update-2",
+      "UPDATE books SET category_id=-1 WHERE id=1"
+    ],
+    [
+      "category_id-insert-3",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1.5,'9780000000090','Fixture','Verifier','',0,0);"
+    ],
+    [
+      "category_id-update-3",
+      "UPDATE books SET category_id=1.5 WHERE id=1"
+    ],
+    [
+      "category_id-insert-4",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (9007199254740992,'9780000000090','Fixture','Verifier','',0,0);"
+    ],
+    [
+      "category_id-update-4",
+      "UPDATE books SET category_id=9007199254740992 WHERE id=1"
+    ],
+    [
+      "category_id-insert-5",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (999999,'9780000000090','Fixture','Verifier','',0,0);"
+    ],
+    [
+      "category_id-update-5",
+      "UPDATE books SET category_id=999999 WHERE id=1"
+    ],
+    [
+      "isbn-insert-0",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,NULL,'Fixture','Verifier','',0,0);"
+    ],
+    [
+      "isbn-update-0",
+      "UPDATE books SET isbn=NULL WHERE id=1"
+    ],
+    [
+      "isbn-insert-1",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,'123','Fixture','Verifier','',0,0);"
+    ],
+    [
+      "isbn-update-1",
+      "UPDATE books SET isbn='123' WHERE id=1"
+    ],
+    [
+      "isbn-insert-2",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,'１２３４５６７８９０１２３','Fixture','Verifier','',0,0);"
+    ],
+    [
+      "isbn-update-2",
+      "UPDATE books SET isbn='１２３４５６７８９０１２３' WHERE id=1"
+    ],
+    [
+      "isbn-insert-3",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,'9780000000011','Fixture','Verifier','',0,0);"
+    ],
+    [
+      "isbn-update-3",
+      "UPDATE books SET isbn='9780000000011' WHERE id=2"
+    ],
+    [
+      "isbn-insert-4",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,'123456789012'||char(0),'Fixture','Verifier','',0,0);"
+    ],
+    [
+      "isbn-update-4",
+      "UPDATE books SET isbn='123456789012'||char(0) WHERE id=1"
+    ],
+    [
+      "title-insert-0",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,'9780000000090',NULL,'Verifier','',0,0);"
+    ],
+    [
+      "title-update-0",
+      "UPDATE books SET title=NULL WHERE id=1"
+    ],
+    [
+      "title-insert-1",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,'9780000000090','','Verifier','',0,0);"
+    ],
+    [
+      "title-update-1",
+      "UPDATE books SET title='' WHERE id=1"
+    ],
+    [
+      "title-insert-2",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,'9780000000090',' x','Verifier','',0,0);"
+    ],
+    [
+      "title-update-2",
+      "UPDATE books SET title=' x' WHERE id=1"
+    ],
+    [
+      "title-insert-3",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,'9780000000090','xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx','Verifier','',0,0);"
+    ],
+    [
+      "title-update-3",
+      "UPDATE books SET title='xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' WHERE id=1"
+    ],
+    [
+      "title-insert-4",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,'9780000000090','x'||char(0),'Verifier','',0,0);"
+    ],
+    [
+      "title-update-4",
+      "UPDATE books SET title='x'||char(0) WHERE id=1"
+    ],
+    [
+      "author-insert-0",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,'9780000000090','Fixture',NULL,'',0,0);"
+    ],
+    [
+      "author-update-0",
+      "UPDATE books SET author=NULL WHERE id=1"
+    ],
+    [
+      "author-insert-1",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,'9780000000090','Fixture','','',0,0);"
+    ],
+    [
+      "author-update-1",
+      "UPDATE books SET author='' WHERE id=1"
+    ],
+    [
+      "author-insert-2",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,'9780000000090','Fixture','x ','',0,0);"
+    ],
+    [
+      "author-update-2",
+      "UPDATE books SET author='x ' WHERE id=1"
+    ],
+    [
+      "author-insert-3",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,'9780000000090','Fixture','xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx','',0,0);"
+    ],
+    [
+      "author-update-3",
+      "UPDATE books SET author='xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' WHERE id=1"
+    ],
+    [
+      "author-insert-4",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,'9780000000090','Fixture','x'||char(0),'',0,0);"
+    ],
+    [
+      "author-update-4",
+      "UPDATE books SET author='x'||char(0) WHERE id=1"
+    ],
+    [
+      "description-insert-0",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,'9780000000090','Fixture','Verifier',NULL,0,0);"
+    ],
+    [
+      "description-update-0",
+      "UPDATE books SET description=NULL WHERE id=1"
+    ],
+    [
+      "description-insert-1",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,'9780000000090','Fixture','Verifier','xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',0,0);"
+    ],
+    [
+      "description-update-1",
+      "UPDATE books SET description='xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' WHERE id=1"
+    ],
+    [
+      "description-insert-2",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,'9780000000090','Fixture','Verifier','x'||char(0),0,0);"
+    ],
+    [
+      "description-update-2",
+      "UPDATE books SET description='x'||char(0) WHERE id=1"
+    ],
+    [
+      "price_cents-insert-0",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,'9780000000090','Fixture','Verifier','',NULL,0);"
+    ],
+    [
+      "price_cents-update-0",
+      "UPDATE books SET price_cents=NULL WHERE id=1"
+    ],
+    [
+      "price_cents-insert-1",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,'9780000000090','Fixture','Verifier','',-1,0);"
+    ],
+    [
+      "price_cents-update-1",
+      "UPDATE books SET price_cents=-1 WHERE id=1"
+    ],
+    [
+      "price_cents-insert-2",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,'9780000000090','Fixture','Verifier','',2147483648,0);"
+    ],
+    [
+      "price_cents-update-2",
+      "UPDATE books SET price_cents=2147483648 WHERE id=1"
+    ],
+    [
+      "price_cents-insert-3",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,'9780000000090','Fixture','Verifier','',1.5,0);"
+    ],
+    [
+      "price_cents-update-3",
+      "UPDATE books SET price_cents=1.5 WHERE id=1"
+    ],
+    [
+      "price_cents-insert-4",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,'9780000000090','Fixture','Verifier','','bad',0);"
+    ],
+    [
+      "price_cents-update-4",
+      "UPDATE books SET price_cents='bad' WHERE id=1"
+    ],
+    [
+      "stock-insert-0",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,'9780000000090','Fixture','Verifier','',0,NULL);"
+    ],
+    [
+      "stock-update-0",
+      "UPDATE books SET stock=NULL WHERE id=1"
+    ],
+    [
+      "stock-insert-1",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,'9780000000090','Fixture','Verifier','',0,-1);"
+    ],
+    [
+      "stock-update-1",
+      "UPDATE books SET stock=-1 WHERE id=1"
+    ],
+    [
+      "stock-insert-2",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,'9780000000090','Fixture','Verifier','',0,2147483648);"
+    ],
+    [
+      "stock-update-2",
+      "UPDATE books SET stock=2147483648 WHERE id=1"
+    ],
+    [
+      "stock-insert-3",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,'9780000000090','Fixture','Verifier','',0,1.5);"
+    ],
+    [
+      "stock-update-3",
+      "UPDATE books SET stock=1.5 WHERE id=1"
+    ],
+    [
+      "stock-insert-4",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,'9780000000090','Fixture','Verifier','',0,'bad');"
+    ],
+    [
+      "stock-update-4",
+      "UPDATE books SET stock='bad' WHERE id=1"
+    ],
+    [
+      "name-insert-0",
+      "INSERT INTO categories(name) VALUES (NULL)"
+    ],
+    [
+      "name-update-0",
+      "UPDATE categories SET name=NULL WHERE id=4"
+    ],
+    [
+      "name-insert-1",
+      "INSERT INTO categories(name) VALUES ('')"
+    ],
+    [
+      "name-update-1",
+      "UPDATE categories SET name='' WHERE id=4"
+    ],
+    [
+      "name-insert-2",
+      "INSERT INTO categories(name) VALUES (' x')"
+    ],
+    [
+      "name-update-2",
+      "UPDATE categories SET name=' x' WHERE id=4"
+    ],
+    [
+      "name-insert-3",
+      "INSERT INTO categories(name) VALUES ('xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')"
+    ],
+    [
+      "name-update-3",
+      "UPDATE categories SET name='xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' WHERE id=4"
+    ],
+    [
+      "name-insert-4",
+      "INSERT INTO categories(name) VALUES ('x'||char(0))"
+    ],
+    [
+      "name-update-4",
+      "UPDATE categories SET name='x'||char(0) WHERE id=4"
+    ],
+    [
+      "category-id-0",
+      "INSERT INTO categories(id,name) VALUES (0,'Invalid')"
+    ],
+    [
+      "book-id-0",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock,id) VALUES (1,'9780000000090','Fixture','Verifier','',0,0,0);"
+    ],
+    [
+      "category-id-1",
+      "INSERT INTO categories(id,name) VALUES (-1,'Invalid')"
+    ],
+    [
+      "book-id-1",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock,id) VALUES (1,'9780000000090','Fixture','Verifier','',0,0,-1);"
+    ],
+    [
+      "category-id-2",
+      "INSERT INTO categories(id,name) VALUES (9007199254740992,'Invalid')"
+    ],
+    [
+      "book-id-2",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock,id) VALUES (1,'9780000000090','Fixture','Verifier','',0,0,9007199254740992);"
+    ]
+  ],
+  "positive": [
+    [
+      "category-min",
+      "INSERT INTO categories(name) VALUES ('x')"
+    ],
+    [
+      "category-null",
+      "INSERT INTO categories(id,name) VALUES (NULL,'x')"
+    ],
+    [
+      "category-max",
+      "INSERT INTO categories(name) VALUES ('😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀')"
+    ],
+    [
+      "book-min",
+      "INSERT INTO books (category_id,isbn,title,author,price_cents,stock) VALUES (1,'9780000000084','x','x',0,0);"
+    ],
+    [
+      "book-null",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock,id) VALUES (1,'9780000000085','x','x','',0,0,NULL);"
+    ],
+    [
+      "book-max",
+      "INSERT INTO books (category_id,isbn,title,author,description,price_cents,stock) VALUES (1,'9780000000086','😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀','éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé','xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',2147483647,2147483647);"
+    ]
+  ]
+}

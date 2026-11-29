@@ -1,0 +1,10 @@
+
+ ⛅️ wrangler 4.166.0
+────────────────────
+Your Worker has access to the following bindings:
+Binding                    Resource         Mode
+env.DB (bookstore-db)      D1 Database      local
+
+⎔ Starting local server...
+[wrangler:info] Ready on http://127.0.0.1:8787
+[wrangler:info] GET /api/books 200 OK (12ms)

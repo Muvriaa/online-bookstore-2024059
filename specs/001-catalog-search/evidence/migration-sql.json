@@ -1,0 +1,5 @@
+{
+  "status": 0,
+  "stdout": "\n ⛅️ wrangler 4.166.0 (update available 4.168.0)\n───────────────────────────────────────────────\nResource location: local \n\nUse --remote if you want to access the remote instance.\n\nMigrations to be applied:\n┌──────────────────┐\n│ name             │\n├──────────────────┤\n│ 0001_catalog.sql │\n└──────────────────┘\n? About to apply 1 migration(s)\nYour database may not be available to serve requests during the migration, continue?\n🤖 Using fallback value in non-interactive context: yes\n🌀 Executing on local database bookstore-db (e0e52511-d941-48e4-8c05-6c039141e76d) from .wrangler/catalog-sql-20261125/v3/d1:\n🌀 To execute on your remote database, add a --remote flag to your wrangler command.\n🚣 6 commands executed successfully.\n┌──────────────────┬────────┐\n│ name             │ status │\n├──────────────────┼────────┤\n│ 0001_catalog.sql │ ✅     │\n└──────────────────┴────────┘\n",
+  "stderr": ""
+}

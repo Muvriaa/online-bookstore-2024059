@@ -1,11 +1,13 @@
 /**
  * Online Bookstore — Week 15 starter Worker.
  *
- * Deliberately does NOT implement catalog, search, purchases, or a D1 schema.
- * Students develop those features from approved specifications in later labs.
+ * Catalog/search implement the approved 001-catalog-search specification.
+ * Purchases and other future features remain outside this Worker.
  */
+import { catalog } from './catalog/routes';
+import type { Env } from './catalog/types';
 export default {
-  async fetch(request: Request): Promise<Response> {
+  async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
     if (request.method === 'GET' && url.pathname === '/api/health') {
@@ -23,6 +25,8 @@ export default {
       );
     }
 
+    const response = await catalog(request, env);
+    if (response) return response;
     return Response.json({ error: 'Not Found' }, { status: 404 });
   },
 };

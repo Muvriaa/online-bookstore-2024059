@@ -1,0 +1,249 @@
+{
+  "id": "N-category-id-1",
+  "state": ".wrangler/catalog-sql-20261125",
+  "expected": "failure",
+  "before": {
+    "command": "npx \"wrangler\" \"d1\" \"execute\" \"bookstore-db\" \"--local\" \"--persist-to\" \".wrangler/catalog-sql-20261125\" \"--command\" \"SELECT * FROM categories ORDER BY id; SELECT * FROM books ORDER BY id; SELECT name,seq FROM sqlite_sequence WHERE name IN ('books','categories') ORDER BY name;\" \"--json\"",
+    "status": 0,
+    "stdout": "[\n  {\n    \"results\": [\n      {\n        \"id\": 1,\n        \"name\": \"Databases\"\n      },\n      {\n        \"id\": 2,\n        \"name\": \"Artificial Intelligence\"\n      },\n      {\n        \"id\": 3,\n        \"name\": \"Programming\"\n      },\n      {\n        \"id\": 4,\n        \"name\": \"Unused trigger fixture\"\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [\n      {\n        \"id\": 1,\n        \"category_id\": 1,\n        \"isbn\": \"9780000000011\",\n        \"title\": \"SQL for Beginners\",\n        \"author\": \"A. Smith\",\n        \"description\": \"Learn relational databases and SQL fundamentals with practical exercises.\",\n        \"price_cents\": 1999,\n        \"stock\": 3\n      },\n      {\n        \"id\": 2,\n        \"category_id\": 1,\n        \"isbn\": \"9780000000012\",\n        \"title\": \"Database Design\",\n        \"author\": \"B. Lee\",\n        \"description\": \"Learn database normalization, primary keys, foreign keys, ER modeling, and transactions.\",\n        \"price_cents\": 2499,\n        \"stock\": 2\n      },\n      {\n        \"id\": 3,\n        \"category_id\": 2,\n        \"isbn\": \"9780000000013\",\n        \"title\": \"Introduction to AI\",\n        \"author\": \"C. Kim\",\n        \"description\": \"An accessible introduction to machine learning and artificial intelligence.\",\n        \"price_cents\": 2299,\n        \"stock\": 5\n      },\n      {\n        \"id\": 4,\n        \"category_id\": 2,\n        \"isbn\": \"9780000000014\",\n        \"title\": \"Practical RAG\",\n        \"author\": \"D. Chen\",\n        \"description\": \"Build semantic search systems with vector databases and large language models.\",\n        \"price_cents\": 2999,\n        \"stock\": 4\n      },\n      {\n        \"id\": 5,\n        \"category_id\": 3,\n        \"isbn\": \"9780000000015\",\n        \"title\": \"TypeScript Projects\",\n        \"author\": \"E. Brown\",\n        \"description\": \"Develop practical backend applications using TypeScript and APIs.\",\n        \"price_cents\": 2099,\n        \"stock\": 5\n      },\n      {\n        \"id\": 6,\n        \"category_id\": 1,\n        \"isbn\": \"9780000000016\",\n        \"title\": \"Distributed Data Systems\",\n        \"author\": \"F. Park\",\n        \"description\": \"Understand consistency, concurrency, transactions, and distributed database applications.\",\n        \"price_cents\": 3499,\n        \"stock\": 1\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [\n      {\n        \"name\": \"books\",\n        \"seq\": 6\n      },\n      {\n        \"name\": \"categories\",\n        \"seq\": 4\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  }\n]\n",
+    "stderr": "",
+    "data": [
+      {
+        "results": [
+          {
+            "id": 1,
+            "name": "Databases"
+          },
+          {
+            "id": 2,
+            "name": "Artificial Intelligence"
+          },
+          {
+            "id": 3,
+            "name": "Programming"
+          },
+          {
+            "id": 4,
+            "name": "Unused trigger fixture"
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      },
+      {
+        "results": [
+          {
+            "id": 1,
+            "category_id": 1,
+            "isbn": "9780000000011",
+            "title": "SQL for Beginners",
+            "author": "A. Smith",
+            "description": "Learn relational databases and SQL fundamentals with practical exercises.",
+            "price_cents": 1999,
+            "stock": 3
+          },
+          {
+            "id": 2,
+            "category_id": 1,
+            "isbn": "9780000000012",
+            "title": "Database Design",
+            "author": "B. Lee",
+            "description": "Learn database normalization, primary keys, foreign keys, ER modeling, and transactions.",
+            "price_cents": 2499,
+            "stock": 2
+          },
+          {
+            "id": 3,
+            "category_id": 2,
+            "isbn": "9780000000013",
+            "title": "Introduction to AI",
+            "author": "C. Kim",
+            "description": "An accessible introduction to machine learning and artificial intelligence.",
+            "price_cents": 2299,
+            "stock": 5
+          },
+          {
+            "id": 4,
+            "category_id": 2,
+            "isbn": "9780000000014",
+            "title": "Practical RAG",
+            "author": "D. Chen",
+            "description": "Build semantic search systems with vector databases and large language models.",
+            "price_cents": 2999,
+            "stock": 4
+          },
+          {
+            "id": 5,
+            "category_id": 3,
+            "isbn": "9780000000015",
+            "title": "TypeScript Projects",
+            "author": "E. Brown",
+            "description": "Develop practical backend applications using TypeScript and APIs.",
+            "price_cents": 2099,
+            "stock": 5
+          },
+          {
+            "id": 6,
+            "category_id": 1,
+            "isbn": "9780000000016",
+            "title": "Distributed Data Systems",
+            "author": "F. Park",
+            "description": "Understand consistency, concurrency, transactions, and distributed database applications.",
+            "price_cents": 3499,
+            "stock": 1
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      },
+      {
+        "results": [
+          {
+            "name": "books",
+            "seq": 6
+          },
+          {
+            "name": "categories",
+            "seq": 4
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      }
+    ]
+  },
+  "result": {
+    "command": "npx \"wrangler\" \"d1\" \"execute\" \"bookstore-db\" \"--local\" \"--persist-to\" \".wrangler/catalog-sql-20261125\" \"--command\" \"INSERT INTO categories(id,name) VALUES (-1,'Invalid')\" \"--json\"",
+    "status": 1,
+    "stdout": "\n{\n  \"error\": {\n    \"text\": \"CHECK constraint failed: typeof(id)='integer' AND id BETWEEN 1 AND 9007199254740991: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_CHECK)\"\n  }\n}\n",
+    "stderr": "",
+    "data": {
+      "error": {
+        "text": "CHECK constraint failed: typeof(id)='integer' AND id BETWEEN 1 AND 9007199254740991: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_CHECK)"
+      }
+    }
+  },
+  "after": {
+    "command": "npx \"wrangler\" \"d1\" \"execute\" \"bookstore-db\" \"--local\" \"--persist-to\" \".wrangler/catalog-sql-20261125\" \"--command\" \"SELECT * FROM categories ORDER BY id; SELECT * FROM books ORDER BY id; SELECT name,seq FROM sqlite_sequence WHERE name IN ('books','categories') ORDER BY name;\" \"--json\"",
+    "status": 0,
+    "stdout": "[\n  {\n    \"results\": [\n      {\n        \"id\": 1,\n        \"name\": \"Databases\"\n      },\n      {\n        \"id\": 2,\n        \"name\": \"Artificial Intelligence\"\n      },\n      {\n        \"id\": 3,\n        \"name\": \"Programming\"\n      },\n      {\n        \"id\": 4,\n        \"name\": \"Unused trigger fixture\"\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [\n      {\n        \"id\": 1,\n        \"category_id\": 1,\n        \"isbn\": \"9780000000011\",\n        \"title\": \"SQL for Beginners\",\n        \"author\": \"A. Smith\",\n        \"description\": \"Learn relational databases and SQL fundamentals with practical exercises.\",\n        \"price_cents\": 1999,\n        \"stock\": 3\n      },\n      {\n        \"id\": 2,\n        \"category_id\": 1,\n        \"isbn\": \"9780000000012\",\n        \"title\": \"Database Design\",\n        \"author\": \"B. Lee\",\n        \"description\": \"Learn database normalization, primary keys, foreign keys, ER modeling, and transactions.\",\n        \"price_cents\": 2499,\n        \"stock\": 2\n      },\n      {\n        \"id\": 3,\n        \"category_id\": 2,\n        \"isbn\": \"9780000000013\",\n        \"title\": \"Introduction to AI\",\n        \"author\": \"C. Kim\",\n        \"description\": \"An accessible introduction to machine learning and artificial intelligence.\",\n        \"price_cents\": 2299,\n        \"stock\": 5\n      },\n      {\n        \"id\": 4,\n        \"category_id\": 2,\n        \"isbn\": \"9780000000014\",\n        \"title\": \"Practical RAG\",\n        \"author\": \"D. Chen\",\n        \"description\": \"Build semantic search systems with vector databases and large language models.\",\n        \"price_cents\": 2999,\n        \"stock\": 4\n      },\n      {\n        \"id\": 5,\n        \"category_id\": 3,\n        \"isbn\": \"9780000000015\",\n        \"title\": \"TypeScript Projects\",\n        \"author\": \"E. Brown\",\n        \"description\": \"Develop practical backend applications using TypeScript and APIs.\",\n        \"price_cents\": 2099,\n        \"stock\": 5\n      },\n      {\n        \"id\": 6,\n        \"category_id\": 1,\n        \"isbn\": \"9780000000016\",\n        \"title\": \"Distributed Data Systems\",\n        \"author\": \"F. Park\",\n        \"description\": \"Understand consistency, concurrency, transactions, and distributed database applications.\",\n        \"price_cents\": 3499,\n        \"stock\": 1\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [\n      {\n        \"name\": \"books\",\n        \"seq\": 6\n      },\n      {\n        \"name\": \"categories\",\n        \"seq\": 4\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  }\n]\n",
+    "stderr": "",
+    "data": [
+      {
+        "results": [
+          {
+            "id": 1,
+            "name": "Databases"
+          },
+          {
+            "id": 2,
+            "name": "Artificial Intelligence"
+          },
+          {
+            "id": 3,
+            "name": "Programming"
+          },
+          {
+            "id": 4,
+            "name": "Unused trigger fixture"
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      },
+      {
+        "results": [
+          {
+            "id": 1,
+            "category_id": 1,
+            "isbn": "9780000000011",
+            "title": "SQL for Beginners",
+            "author": "A. Smith",
+            "description": "Learn relational databases and SQL fundamentals with practical exercises.",
+            "price_cents": 1999,
+            "stock": 3
+          },
+          {
+            "id": 2,
+            "category_id": 1,
+            "isbn": "9780000000012",
+            "title": "Database Design",
+            "author": "B. Lee",
+            "description": "Learn database normalization, primary keys, foreign keys, ER modeling, and transactions.",
+            "price_cents": 2499,
+            "stock": 2
+          },
+          {
+            "id": 3,
+            "category_id": 2,
+            "isbn": "9780000000013",
+            "title": "Introduction to AI",
+            "author": "C. Kim",
+            "description": "An accessible introduction to machine learning and artificial intelligence.",
+            "price_cents": 2299,
+            "stock": 5
+          },
+          {
+            "id": 4,
+            "category_id": 2,
+            "isbn": "9780000000014",
+            "title": "Practical RAG",
+            "author": "D. Chen",
+            "description": "Build semantic search systems with vector databases and large language models.",
+            "price_cents": 2999,
+            "stock": 4
+          },
+          {
+            "id": 5,
+            "category_id": 3,
+            "isbn": "9780000000015",
+            "title": "TypeScript Projects",
+            "author": "E. Brown",
+            "description": "Develop practical backend applications using TypeScript and APIs.",
+            "price_cents": 2099,
+            "stock": 5
+          },
+          {
+            "id": 6,
+            "category_id": 1,
+            "isbn": "9780000000016",
+            "title": "Distributed Data Systems",
+            "author": "F. Park",
+            "description": "Understand consistency, concurrency, transactions, and distributed database applications.",
+            "price_cents": 3499,
+            "stock": 1
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      },
+      {
+        "results": [
+          {
+            "name": "books",
+            "seq": 6
+          },
+          {
+            "name": "categories",
+            "seq": 4
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      }
+    ]
+  },
+  "pass": true
+}

@@ -1,0 +1,18 @@
+{
+  "state": ".wrangler/catalog-sql-20261125",
+  "result": {
+    "command": "npx \"wrangler\" \"d1\" \"execute\" \"bookstore-db\" \"--local\" \"--persist-to\" \".wrangler/catalog-sql-20261125\" \"--command\" \"PRAGMA foreign_key_check;\" \"--json\"",
+    "status": 0,
+    "stdout": "[\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  }\n]\n",
+    "stderr": "",
+    "data": [
+      {
+        "results": [],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      }
+    ]
+  }
+}

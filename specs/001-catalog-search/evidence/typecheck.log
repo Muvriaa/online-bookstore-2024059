@@ -1,0 +1,5 @@
+
+> week15-online-bookstore-starter-template@0.1.0 typecheck
+> tsc --noEmit
+
+EXIT=0

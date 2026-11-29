@@ -1,0 +1,447 @@
+{
+  "id": "SQL-runtime",
+  "state": ".wrangler/catalog-sql-20261125",
+  "expected": "success",
+  "before": {
+    "command": "npx \"wrangler\" \"d1\" \"execute\" \"bookstore-db\" \"--local\" \"--persist-to\" \".wrangler/catalog-sql-20261125\" \"--command\" \"SELECT * FROM categories ORDER BY id; SELECT * FROM books ORDER BY id; SELECT name,seq FROM sqlite_sequence WHERE name IN ('books','categories') ORDER BY name;\" \"--json\"",
+    "status": 0,
+    "stdout": "[\n  {\n    \"results\": [\n      {\n        \"id\": 1,\n        \"name\": \"Databases\"\n      },\n      {\n        \"id\": 2,\n        \"name\": \"Artificial Intelligence\"\n      },\n      {\n        \"id\": 3,\n        \"name\": \"Programming\"\n      },\n      {\n        \"id\": 4,\n        \"name\": \"Unused trigger fixture\"\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [\n      {\n        \"id\": 1,\n        \"category_id\": 1,\n        \"isbn\": \"9780000000011\",\n        \"title\": \"SQL for Beginners\",\n        \"author\": \"A. Smith\",\n        \"description\": \"Learn relational databases and SQL fundamentals with practical exercises.\",\n        \"price_cents\": 1999,\n        \"stock\": 3\n      },\n      {\n        \"id\": 2,\n        \"category_id\": 1,\n        \"isbn\": \"9780000000012\",\n        \"title\": \"Database Design\",\n        \"author\": \"B. Lee\",\n        \"description\": \"Learn database normalization, primary keys, foreign keys, ER modeling, and transactions.\",\n        \"price_cents\": 2499,\n        \"stock\": 2\n      },\n      {\n        \"id\": 3,\n        \"category_id\": 2,\n        \"isbn\": \"9780000000013\",\n        \"title\": \"Introduction to AI\",\n        \"author\": \"C. Kim\",\n        \"description\": \"An accessible introduction to machine learning and artificial intelligence.\",\n        \"price_cents\": 2299,\n        \"stock\": 5\n      },\n      {\n        \"id\": 4,\n        \"category_id\": 2,\n        \"isbn\": \"9780000000014\",\n        \"title\": \"Practical RAG\",\n        \"author\": \"D. Chen\",\n        \"description\": \"Build semantic search systems with vector databases and large language models.\",\n        \"price_cents\": 2999,\n        \"stock\": 4\n      },\n      {\n        \"id\": 5,\n        \"category_id\": 3,\n        \"isbn\": \"9780000000015\",\n        \"title\": \"TypeScript Projects\",\n        \"author\": \"E. Brown\",\n        \"description\": \"Develop practical backend applications using TypeScript and APIs.\",\n        \"price_cents\": 2099,\n        \"stock\": 5\n      },\n      {\n        \"id\": 6,\n        \"category_id\": 1,\n        \"isbn\": \"9780000000016\",\n        \"title\": \"Distributed Data Systems\",\n        \"author\": \"F. Park\",\n        \"description\": \"Understand consistency, concurrency, transactions, and distributed database applications.\",\n        \"price_cents\": 3499,\n        \"stock\": 1\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [\n      {\n        \"name\": \"books\",\n        \"seq\": 6\n      },\n      {\n        \"name\": \"categories\",\n        \"seq\": 4\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  }\n]\n",
+    "stderr": "",
+    "data": [
+      {
+        "results": [
+          {
+            "id": 1,
+            "name": "Databases"
+          },
+          {
+            "id": 2,
+            "name": "Artificial Intelligence"
+          },
+          {
+            "id": 3,
+            "name": "Programming"
+          },
+          {
+            "id": 4,
+            "name": "Unused trigger fixture"
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      },
+      {
+        "results": [
+          {
+            "id": 1,
+            "category_id": 1,
+            "isbn": "9780000000011",
+            "title": "SQL for Beginners",
+            "author": "A. Smith",
+            "description": "Learn relational databases and SQL fundamentals with practical exercises.",
+            "price_cents": 1999,
+            "stock": 3
+          },
+          {
+            "id": 2,
+            "category_id": 1,
+            "isbn": "9780000000012",
+            "title": "Database Design",
+            "author": "B. Lee",
+            "description": "Learn database normalization, primary keys, foreign keys, ER modeling, and transactions.",
+            "price_cents": 2499,
+            "stock": 2
+          },
+          {
+            "id": 3,
+            "category_id": 2,
+            "isbn": "9780000000013",
+            "title": "Introduction to AI",
+            "author": "C. Kim",
+            "description": "An accessible introduction to machine learning and artificial intelligence.",
+            "price_cents": 2299,
+            "stock": 5
+          },
+          {
+            "id": 4,
+            "category_id": 2,
+            "isbn": "9780000000014",
+            "title": "Practical RAG",
+            "author": "D. Chen",
+            "description": "Build semantic search systems with vector databases and large language models.",
+            "price_cents": 2999,
+            "stock": 4
+          },
+          {
+            "id": 5,
+            "category_id": 3,
+            "isbn": "9780000000015",
+            "title": "TypeScript Projects",
+            "author": "E. Brown",
+            "description": "Develop practical backend applications using TypeScript and APIs.",
+            "price_cents": 2099,
+            "stock": 5
+          },
+          {
+            "id": 6,
+            "category_id": 1,
+            "isbn": "9780000000016",
+            "title": "Distributed Data Systems",
+            "author": "F. Park",
+            "description": "Understand consistency, concurrency, transactions, and distributed database applications.",
+            "price_cents": 3499,
+            "stock": 1
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      },
+      {
+        "results": [
+          {
+            "name": "books",
+            "seq": 6
+          },
+          {
+            "name": "categories",
+            "seq": 4
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      }
+    ]
+  },
+  "result": {
+    "command": "npx \"wrangler\" \"d1\" \"execute\" \"bookstore-db\" \"--local\" \"--persist-to\" \".wrangler/catalog-sql-20261125\" \"--command\" \"PRAGMA foreign_keys; PRAGMA foreign_key_list(books); PRAGMA table_info(categories); PRAGMA table_info(books); PRAGMA index_list(books); SELECT type,name,sql FROM sqlite_schema WHERE tbl_name IN ('books','categories') ORDER BY type,name; SELECT lower('SQL'),lower('Ä'),length('😀'),length('é'),length('a'||char(0)||'b'),instr('a'||char(0)||'b',char(0));\" \"--json\"",
+    "status": 0,
+    "stdout": "[\n  {\n    \"results\": [\n      {\n        \"foreign_keys\": 1\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [\n      {\n        \"id\": 0,\n        \"seq\": 0,\n        \"table\": \"categories\",\n        \"from\": \"category_id\",\n        \"to\": \"id\",\n        \"on_update\": \"RESTRICT\",\n        \"on_delete\": \"RESTRICT\",\n        \"match\": \"NONE\"\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [\n      {\n        \"cid\": 0,\n        \"name\": \"id\",\n        \"type\": \"INTEGER\",\n        \"notnull\": 0,\n        \"dflt_value\": null,\n        \"pk\": 1\n      },\n      {\n        \"cid\": 1,\n        \"name\": \"name\",\n        \"type\": \"TEXT\",\n        \"notnull\": 1,\n        \"dflt_value\": null,\n        \"pk\": 0\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [\n      {\n        \"cid\": 0,\n        \"name\": \"id\",\n        \"type\": \"INTEGER\",\n        \"notnull\": 0,\n        \"dflt_value\": null,\n        \"pk\": 1\n      },\n      {\n        \"cid\": 1,\n        \"name\": \"category_id\",\n        \"type\": \"INTEGER\",\n        \"notnull\": 1,\n        \"dflt_value\": null,\n        \"pk\": 0\n      },\n      {\n        \"cid\": 2,\n        \"name\": \"isbn\",\n        \"type\": \"TEXT\",\n        \"notnull\": 1,\n        \"dflt_value\": null,\n        \"pk\": 0\n      },\n      {\n        \"cid\": 3,\n        \"name\": \"title\",\n        \"type\": \"TEXT\",\n        \"notnull\": 1,\n        \"dflt_value\": null,\n        \"pk\": 0\n      },\n      {\n        \"cid\": 4,\n        \"name\": \"author\",\n        \"type\": \"TEXT\",\n        \"notnull\": 1,\n        \"dflt_value\": null,\n        \"pk\": 0\n      },\n      {\n        \"cid\": 5,\n        \"name\": \"description\",\n        \"type\": \"TEXT\",\n        \"notnull\": 1,\n        \"dflt_value\": \"''\",\n        \"pk\": 0\n      },\n      {\n        \"cid\": 6,\n        \"name\": \"price_cents\",\n        \"type\": \"INTEGER\",\n        \"notnull\": 1,\n        \"dflt_value\": null,\n        \"pk\": 0\n      },\n      {\n        \"cid\": 7,\n        \"name\": \"stock\",\n        \"type\": \"INTEGER\",\n        \"notnull\": 1,\n        \"dflt_value\": null,\n        \"pk\": 0\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [\n      {\n        \"seq\": 0,\n        \"name\": \"books_category_id\",\n        \"unique\": 0,\n        \"origin\": \"c\",\n        \"partial\": 0\n      },\n      {\n        \"seq\": 1,\n        \"name\": \"sqlite_autoindex_books_1\",\n        \"unique\": 1,\n        \"origin\": \"u\",\n        \"partial\": 0\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [\n      {\n        \"type\": \"index\",\n        \"name\": \"books_category_id\",\n        \"sql\": \"CREATE INDEX books_category_id ON books(category_id)\"\n      },\n      {\n        \"type\": \"index\",\n        \"name\": \"sqlite_autoindex_books_1\",\n        \"sql\": null\n      },\n      {\n        \"type\": \"table\",\n        \"name\": \"books\",\n        \"sql\": \"CREATE TABLE books (\\nid INTEGER PRIMARY KEY AUTOINCREMENT CHECK(typeof(id)='integer' AND id BETWEEN 1 AND 9007199254740991),\\ncategory_id INTEGER NOT NULL REFERENCES categories(id) ON DELETE RESTRICT ON UPDATE RESTRICT CHECK(typeof(category_id)='integer' AND category_id BETWEEN 1 AND 9007199254740991),\\nisbn TEXT NOT NULL UNIQUE CHECK(typeof(isbn)='text' AND instr(isbn,char(0))=0 AND length(isbn)=13 AND isbn NOT GLOB '*[^0-9]*'),\\ntitle TEXT NOT NULL CHECK(typeof(title)='text' AND instr(title,char(0))=0 AND length(title) BETWEEN 1 AND 200 AND title=trim(title,char(9,10,11,12,13,32,160,5760,8192,8193,8194,8195,8196,8197,8198,8199,8200,8201,8202,8232,8233,8239,8287,12288,65279))),\\nauthor TEXT NOT NULL CHECK(typeof(author)='text' AND instr(author,char(0))=0 AND length(author) BETWEEN 1 AND 200 AND author=trim(author,char(9,10,11,12,13,32,160,5760,8192,8193,8194,8195,8196,8197,8198,8199,8200,8201,8202,8232,8233,8239,8287,12288,65279))),\\ndescription TEXT NOT NULL DEFAULT '' CHECK(typeof(description)='text' AND instr(description,char(0))=0 AND length(description) BETWEEN 0 AND 2000),\\nprice_cents INTEGER NOT NULL CHECK(typeof(price_cents)='integer' AND price_cents BETWEEN 0 AND 2147483647),\\nstock INTEGER NOT NULL CHECK(typeof(stock)='integer' AND stock BETWEEN 0 AND 2147483647)\\n)\"\n      },\n      {\n        \"type\": \"table\",\n        \"name\": \"categories\",\n        \"sql\": \"CREATE TABLE categories (id INTEGER PRIMARY KEY AUTOINCREMENT CHECK(typeof(id)='integer' AND id BETWEEN 1 AND 9007199254740991), name TEXT NOT NULL CHECK(typeof(name)='text' AND instr(name,char(0))=0 AND length(name) BETWEEN 1 AND 100 AND name=trim(name,char(9,10,11,12,13,32,160,5760,8192,8193,8194,8195,8196,8197,8198,8199,8200,8201,8202,8232,8233,8239,8287,12288,65279))))\"\n      },\n      {\n        \"type\": \"trigger\",\n        \"name\": \"books_immutable_id\",\n        \"sql\": \"CREATE TRIGGER books_immutable_id BEFORE UPDATE OF id ON books WHEN NEW.id != OLD.id BEGIN SELECT RAISE(ABORT,'immutable book identity'); END\"\n      },\n      {\n        \"type\": \"trigger\",\n        \"name\": \"categories_immutable_id\",\n        \"sql\": \"CREATE TRIGGER categories_immutable_id BEFORE UPDATE OF id ON categories WHEN NEW.id != OLD.id BEGIN SELECT RAISE(ABORT,'immutable category identity'); END\"\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [\n      {\n        \"lower('SQL')\": \"sql\",\n        \"lower('Ä')\": \"Ä\",\n        \"length('😀')\": 1,\n        \"length('é')\": 2,\n        \"length('a'||char(0)||'b')\": 1,\n        \"instr('a'||char(0)||'b',char(0))\": 2\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  }\n]\n",
+    "stderr": "",
+    "data": [
+      {
+        "results": [
+          {
+            "foreign_keys": 1
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      },
+      {
+        "results": [
+          {
+            "id": 0,
+            "seq": 0,
+            "table": "categories",
+            "from": "category_id",
+            "to": "id",
+            "on_update": "RESTRICT",
+            "on_delete": "RESTRICT",
+            "match": "NONE"
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      },
+      {
+        "results": [
+          {
+            "cid": 0,
+            "name": "id",
+            "type": "INTEGER",
+            "notnull": 0,
+            "dflt_value": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "name",
+            "type": "TEXT",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      },
+      {
+        "results": [
+          {
+            "cid": 0,
+            "name": "id",
+            "type": "INTEGER",
+            "notnull": 0,
+            "dflt_value": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "category_id",
+            "type": "INTEGER",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          },
+          {
+            "cid": 2,
+            "name": "isbn",
+            "type": "TEXT",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          },
+          {
+            "cid": 3,
+            "name": "title",
+            "type": "TEXT",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          },
+          {
+            "cid": 4,
+            "name": "author",
+            "type": "TEXT",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          },
+          {
+            "cid": 5,
+            "name": "description",
+            "type": "TEXT",
+            "notnull": 1,
+            "dflt_value": "''",
+            "pk": 0
+          },
+          {
+            "cid": 6,
+            "name": "price_cents",
+            "type": "INTEGER",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          },
+          {
+            "cid": 7,
+            "name": "stock",
+            "type": "INTEGER",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      },
+      {
+        "results": [
+          {
+            "seq": 0,
+            "name": "books_category_id",
+            "unique": 0,
+            "origin": "c",
+            "partial": 0
+          },
+          {
+            "seq": 1,
+            "name": "sqlite_autoindex_books_1",
+            "unique": 1,
+            "origin": "u",
+            "partial": 0
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      },
+      {
+        "results": [
+          {
+            "type": "index",
+            "name": "books_category_id",
+            "sql": "CREATE INDEX books_category_id ON books(category_id)"
+          },
+          {
+            "type": "index",
+            "name": "sqlite_autoindex_books_1",
+            "sql": null
+          },
+          {
+            "type": "table",
+            "name": "books",
+            "sql": "CREATE TABLE books (\nid INTEGER PRIMARY KEY AUTOINCREMENT CHECK(typeof(id)='integer' AND id BETWEEN 1 AND 9007199254740991),\ncategory_id INTEGER NOT NULL REFERENCES categories(id) ON DELETE RESTRICT ON UPDATE RESTRICT CHECK(typeof(category_id)='integer' AND category_id BETWEEN 1 AND 9007199254740991),\nisbn TEXT NOT NULL UNIQUE CHECK(typeof(isbn)='text' AND instr(isbn,char(0))=0 AND length(isbn)=13 AND isbn NOT GLOB '*[^0-9]*'),\ntitle TEXT NOT NULL CHECK(typeof(title)='text' AND instr(title,char(0))=0 AND length(title) BETWEEN 1 AND 200 AND title=trim(title,char(9,10,11,12,13,32,160,5760,8192,8193,8194,8195,8196,8197,8198,8199,8200,8201,8202,8232,8233,8239,8287,12288,65279))),\nauthor TEXT NOT NULL CHECK(typeof(author)='text' AND instr(author,char(0))=0 AND length(author) BETWEEN 1 AND 200 AND author=trim(author,char(9,10,11,12,13,32,160,5760,8192,8193,8194,8195,8196,8197,8198,8199,8200,8201,8202,8232,8233,8239,8287,12288,65279))),\ndescription TEXT NOT NULL DEFAULT '' CHECK(typeof(description)='text' AND instr(description,char(0))=0 AND length(description) BETWEEN 0 AND 2000),\nprice_cents INTEGER NOT NULL CHECK(typeof(price_cents)='integer' AND price_cents BETWEEN 0 AND 2147483647),\nstock INTEGER NOT NULL CHECK(typeof(stock)='integer' AND stock BETWEEN 0 AND 2147483647)\n)"
+          },
+          {
+            "type": "table",
+            "name": "categories",
+            "sql": "CREATE TABLE categories (id INTEGER PRIMARY KEY AUTOINCREMENT CHECK(typeof(id)='integer' AND id BETWEEN 1 AND 9007199254740991), name TEXT NOT NULL CHECK(typeof(name)='text' AND instr(name,char(0))=0 AND length(name) BETWEEN 1 AND 100 AND name=trim(name,char(9,10,11,12,13,32,160,5760,8192,8193,8194,8195,8196,8197,8198,8199,8200,8201,8202,8232,8233,8239,8287,12288,65279))))"
+          },
+          {
+            "type": "trigger",
+            "name": "books_immutable_id",
+            "sql": "CREATE TRIGGER books_immutable_id BEFORE UPDATE OF id ON books WHEN NEW.id != OLD.id BEGIN SELECT RAISE(ABORT,'immutable book identity'); END"
+          },
+          {
+            "type": "trigger",
+            "name": "categories_immutable_id",
+            "sql": "CREATE TRIGGER categories_immutable_id BEFORE UPDATE OF id ON categories WHEN NEW.id != OLD.id BEGIN SELECT RAISE(ABORT,'immutable category identity'); END"
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      },
+      {
+        "results": [
+          {
+            "lower('SQL')": "sql",
+            "lower('Ä')": "Ä",
+            "length('😀')": 1,
+            "length('é')": 2,
+            "length('a'||char(0)||'b')": 1,
+            "instr('a'||char(0)||'b',char(0))": 2
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      }
+    ]
+  },
+  "after": {
+    "command": "npx \"wrangler\" \"d1\" \"execute\" \"bookstore-db\" \"--local\" \"--persist-to\" \".wrangler/catalog-sql-20261125\" \"--command\" \"SELECT * FROM categories ORDER BY id; SELECT * FROM books ORDER BY id; SELECT name,seq FROM sqlite_sequence WHERE name IN ('books','categories') ORDER BY name;\" \"--json\"",
+    "status": 0,
+    "stdout": "[\n  {\n    \"results\": [\n      {\n        \"id\": 1,\n        \"name\": \"Databases\"\n      },\n      {\n        \"id\": 2,\n        \"name\": \"Artificial Intelligence\"\n      },\n      {\n        \"id\": 3,\n        \"name\": \"Programming\"\n      },\n      {\n        \"id\": 4,\n        \"name\": \"Unused trigger fixture\"\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [\n      {\n        \"id\": 1,\n        \"category_id\": 1,\n        \"isbn\": \"9780000000011\",\n        \"title\": \"SQL for Beginners\",\n        \"author\": \"A. Smith\",\n        \"description\": \"Learn relational databases and SQL fundamentals with practical exercises.\",\n        \"price_cents\": 1999,\n        \"stock\": 3\n      },\n      {\n        \"id\": 2,\n        \"category_id\": 1,\n        \"isbn\": \"9780000000012\",\n        \"title\": \"Database Design\",\n        \"author\": \"B. Lee\",\n        \"description\": \"Learn database normalization, primary keys, foreign keys, ER modeling, and transactions.\",\n        \"price_cents\": 2499,\n        \"stock\": 2\n      },\n      {\n        \"id\": 3,\n        \"category_id\": 2,\n        \"isbn\": \"9780000000013\",\n        \"title\": \"Introduction to AI\",\n        \"author\": \"C. Kim\",\n        \"description\": \"An accessible introduction to machine learning and artificial intelligence.\",\n        \"price_cents\": 2299,\n        \"stock\": 5\n      },\n      {\n        \"id\": 4,\n        \"category_id\": 2,\n        \"isbn\": \"9780000000014\",\n        \"title\": \"Practical RAG\",\n        \"author\": \"D. Chen\",\n        \"description\": \"Build semantic search systems with vector databases and large language models.\",\n        \"price_cents\": 2999,\n        \"stock\": 4\n      },\n      {\n        \"id\": 5,\n        \"category_id\": 3,\n        \"isbn\": \"9780000000015\",\n        \"title\": \"TypeScript Projects\",\n        \"author\": \"E. Brown\",\n        \"description\": \"Develop practical backend applications using TypeScript and APIs.\",\n        \"price_cents\": 2099,\n        \"stock\": 5\n      },\n      {\n        \"id\": 6,\n        \"category_id\": 1,\n        \"isbn\": \"9780000000016\",\n        \"title\": \"Distributed Data Systems\",\n        \"author\": \"F. Park\",\n        \"description\": \"Understand consistency, concurrency, transactions, and distributed database applications.\",\n        \"price_cents\": 3499,\n        \"stock\": 1\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [\n      {\n        \"name\": \"books\",\n        \"seq\": 6\n      },\n      {\n        \"name\": \"categories\",\n        \"seq\": 4\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 1\n    }\n  }\n]\n",
+    "stderr": "",
+    "data": [
+      {
+        "results": [
+          {
+            "id": 1,
+            "name": "Databases"
+          },
+          {
+            "id": 2,
+            "name": "Artificial Intelligence"
+          },
+          {
+            "id": 3,
+            "name": "Programming"
+          },
+          {
+            "id": 4,
+            "name": "Unused trigger fixture"
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      },
+      {
+        "results": [
+          {
+            "id": 1,
+            "category_id": 1,
+            "isbn": "9780000000011",
+            "title": "SQL for Beginners",
+            "author": "A. Smith",
+            "description": "Learn relational databases and SQL fundamentals with practical exercises.",
+            "price_cents": 1999,
+            "stock": 3
+          },
+          {
+            "id": 2,
+            "category_id": 1,
+            "isbn": "9780000000012",
+            "title": "Database Design",
+            "author": "B. Lee",
+            "description": "Learn database normalization, primary keys, foreign keys, ER modeling, and transactions.",
+            "price_cents": 2499,
+            "stock": 2
+          },
+          {
+            "id": 3,
+            "category_id": 2,
+            "isbn": "9780000000013",
+            "title": "Introduction to AI",
+            "author": "C. Kim",
+            "description": "An accessible introduction to machine learning and artificial intelligence.",
+            "price_cents": 2299,
+            "stock": 5
+          },
+          {
+            "id": 4,
+            "category_id": 2,
+            "isbn": "9780000000014",
+            "title": "Practical RAG",
+            "author": "D. Chen",
+            "description": "Build semantic search systems with vector databases and large language models.",
+            "price_cents": 2999,
+            "stock": 4
+          },
+          {
+            "id": 5,
+            "category_id": 3,
+            "isbn": "9780000000015",
+            "title": "TypeScript Projects",
+            "author": "E. Brown",
+            "description": "Develop practical backend applications using TypeScript and APIs.",
+            "price_cents": 2099,
+            "stock": 5
+          },
+          {
+            "id": 6,
+            "category_id": 1,
+            "isbn": "9780000000016",
+            "title": "Distributed Data Systems",
+            "author": "F. Park",
+            "description": "Understand consistency, concurrency, transactions, and distributed database applications.",
+            "price_cents": 3499,
+            "stock": 1
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      },
+      {
+        "results": [
+          {
+            "name": "books",
+            "seq": 6
+          },
+          {
+            "name": "categories",
+            "seq": 4
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 1
+        }
+      }
+    ]
+  },
+  "pass": true
+}

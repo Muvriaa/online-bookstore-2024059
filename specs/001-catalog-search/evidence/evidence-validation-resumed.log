@@ -1,0 +1,4 @@
+122 case records verified; runtime, exact positive values, unchanged rows, sequences and extreme precision PASS
+100 inventory negatives accounted for; both nonreuse lifecycles exact; original failed integrity preserved and NOT passed
+
+EXIT=0

@@ -1,0 +1,133 @@
+{
+  "id": "P-extreme-category-9007199254740991",
+  "state": ".wrangler/catalog-extreme-20261125",
+  "expected": "success",
+  "before": {
+    "command": "npx \"wrangler\" \"d1\" \"execute\" \"bookstore-db\" \"--local\" \"--persist-to\" \".wrangler/catalog-extreme-20261125\" \"--command\" \"SELECT * FROM categories ORDER BY id; SELECT * FROM books ORDER BY id; SELECT name,seq FROM sqlite_sequence WHERE name IN ('books','categories') ORDER BY name;\" \"--json\"",
+    "status": 0,
+    "stdout": "[\n  {\n    \"results\": [\n      {\n        \"id\": 1,\n        \"name\": \"Safe identity\"\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 1\n    }\n  },\n  {\n    \"results\": [\n      {\n        \"id\": 1,\n        \"category_id\": 1,\n        \"isbn\": \"9780000000087\",\n        \"title\": \"Fixture\",\n        \"author\": \"Verifier\",\n        \"description\": \"\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [\n      {\n        \"name\": \"books\",\n        \"seq\": 1\n      },\n      {\n        \"name\": \"categories\",\n        \"seq\": 1\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  }\n]\n",
+    "stderr": "",
+    "data": [
+      {
+        "results": [
+          {
+            "id": 1,
+            "name": "Safe identity"
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 1
+        }
+      },
+      {
+        "results": [
+          {
+            "id": 1,
+            "category_id": 1,
+            "isbn": "9780000000087",
+            "title": "Fixture",
+            "author": "Verifier",
+            "description": "",
+            "price_cents": 0,
+            "stock": 0
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      },
+      {
+        "results": [
+          {
+            "name": "books",
+            "seq": 1
+          },
+          {
+            "name": "categories",
+            "seq": 1
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      }
+    ]
+  },
+  "result": {
+    "command": "npx \"wrangler\" \"d1\" \"execute\" \"bookstore-db\" \"--local\" \"--persist-to\" \".wrangler/catalog-extreme-20261125\" \"--command\" \"INSERT INTO categories(id,name) VALUES (9007199254740991,'Safe identity')\" \"--json\"",
+    "status": 0,
+    "stdout": "[\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  }\n]\n",
+    "stderr": "",
+    "data": [
+      {
+        "results": [],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      }
+    ]
+  },
+  "after": {
+    "command": "npx \"wrangler\" \"d1\" \"execute\" \"bookstore-db\" \"--local\" \"--persist-to\" \".wrangler/catalog-extreme-20261125\" \"--command\" \"SELECT * FROM categories ORDER BY id; SELECT * FROM books ORDER BY id; SELECT name,seq FROM sqlite_sequence WHERE name IN ('books','categories') ORDER BY name;\" \"--json\"",
+    "status": 0,
+    "stdout": "[\n  {\n    \"results\": [\n      {\n        \"id\": 1,\n        \"name\": \"Safe identity\"\n      },\n      {\n        \"id\": 9007199254740991,\n        \"name\": \"Safe identity\"\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [\n      {\n        \"id\": 1,\n        \"category_id\": 1,\n        \"isbn\": \"9780000000087\",\n        \"title\": \"Fixture\",\n        \"author\": \"Verifier\",\n        \"description\": \"\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [\n      {\n        \"name\": \"books\",\n        \"seq\": 1\n      },\n      {\n        \"name\": \"categories\",\n        \"seq\": 9007199254740991\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  }\n]\n",
+    "stderr": "",
+    "data": [
+      {
+        "results": [
+          {
+            "id": 1,
+            "name": "Safe identity"
+          },
+          {
+            "id": 9007199254740991,
+            "name": "Safe identity"
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      },
+      {
+        "results": [
+          {
+            "id": 1,
+            "category_id": 1,
+            "isbn": "9780000000087",
+            "title": "Fixture",
+            "author": "Verifier",
+            "description": "",
+            "price_cents": 0,
+            "stock": 0
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      },
+      {
+        "results": [
+          {
+            "name": "books",
+            "seq": 1
+          },
+          {
+            "name": "categories",
+            "seq": 9007199254740991
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      }
+    ]
+  },
+  "pass": true
+}

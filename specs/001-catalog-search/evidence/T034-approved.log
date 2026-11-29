@@ -1,0 +1,4 @@
+sql: quick_check=ok; foreign_key_check=[]; all statuses=0; full rows/sequences unchanged and match preserved snapshot; PASS
+api: quick_check=ok; foreign_key_check=[]; all statuses=0; full rows/sequences unchanged and match preserved snapshot; PASS
+
+EXIT=0

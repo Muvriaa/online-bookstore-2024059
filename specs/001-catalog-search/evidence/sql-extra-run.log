@@ -1,0 +1,9 @@
+N-extra-blob-name PASS
+N-extra-blob-title PASS
+N-extra-blob-author PASS
+N-extra-blob-description PASS
+N-extra-blob-isbn PASS
+N-extra-nul-after-max-title PASS
+N-extra-nul-after-max-author PASS
+N-extra-nul-after-max-description PASS
+EXIT=0

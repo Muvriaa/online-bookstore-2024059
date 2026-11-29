@@ -1,0 +1,620 @@
+{
+  "validatedRecordsPass": true,
+  "overallPass": false,
+  "excludedBlocked": [
+    "SQL-integrity.json"
+  ],
+  "cases": 122,
+  "result": [
+    {
+      "case": "N-author-insert-0",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-author-insert-1",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-author-insert-2",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-author-insert-3",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-author-insert-4",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-author-update-0",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-author-update-1",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-author-update-2",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-author-update-3",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-author-update-4",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-book-id-0",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-book-id-1",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-book-id-2",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-book-pk",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-book-trigger",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-category-id-0",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-category-id-1",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-category-id-2",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-category-pk",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-category_id-insert-0",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-category_id-insert-1",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-category_id-insert-2",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-category_id-insert-3",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-category_id-insert-4",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-category_id-insert-5",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-category_id-update-0",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-category_id-update-1",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-category_id-update-2",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-category_id-update-3",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-category_id-update-4",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-category_id-update-5",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-description-insert-0",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-description-insert-1",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-description-insert-2",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-description-update-0",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-description-update-1",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-description-update-2",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-extra-blob-author",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-extra-blob-description",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-extra-blob-isbn",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-extra-blob-name",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-extra-blob-title",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-extra-nul-after-max-author",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-extra-nul-after-max-description",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-extra-nul-after-max-title",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-isbn-insert-0",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-isbn-insert-1",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-isbn-insert-2",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-isbn-insert-3",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-isbn-insert-4",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-isbn-update-0",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-isbn-update-1",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-isbn-update-2",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-isbn-update-3",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-isbn-update-4",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-multi-fk",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-multi-unique",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-name-insert-0",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-name-insert-1",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-name-insert-2",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-name-insert-3",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-name-insert-4",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-name-update-0",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-name-update-1",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-name-update-2",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-name-update-3",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-name-update-4",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-price_cents-insert-0",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-price_cents-insert-1",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-price_cents-insert-2",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-price_cents-insert-3",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-price_cents-insert-4",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-price_cents-update-0",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-price_cents-update-1",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-price_cents-update-2",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-price_cents-update-3",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-price_cents-update-4",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-referenced-delete",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-referenced-trigger",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-stock-insert-0",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-stock-insert-1",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-stock-insert-2",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-stock-insert-3",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-stock-insert-4",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-stock-update-0",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-stock-update-1",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-stock-update-2",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-stock-update-3",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-stock-update-4",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-title-insert-0",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-title-insert-1",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-title-insert-2",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-title-insert-3",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-title-insert-4",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-title-update-0",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-title-update-1",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-title-update-2",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-title-update-3",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-title-update-4",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "N-unused-trigger",
+      "status": 1,
+      "pass": true
+    },
+    {
+      "case": "P-book-max",
+      "status": 0,
+      "pass": true
+    },
+    {
+      "case": "P-book-min",
+      "status": 0,
+      "pass": true
+    },
+    {
+      "case": "P-book-null",
+      "status": 0,
+      "pass": true
+    },
+    {
+      "case": "P-books-nonreuse-create",
+      "status": 0,
+      "pass": true
+    },
+    {
+      "case": "P-books-nonreuse-delete",
+      "status": 0,
+      "pass": true
+    },
+    {
+      "case": "P-books-nonreuse-recreate",
+      "status": 0,
+      "pass": true
+    },
+    {
+      "case": "P-categories-nonreuse-create",
+      "status": 0,
+      "pass": true
+    },
+    {
+      "case": "P-categories-nonreuse-delete",
+      "status": 0,
+      "pass": true
+    },
+    {
+      "case": "P-categories-nonreuse-recreate",
+      "status": 0,
+      "pass": true
+    },
+    {
+      "case": "P-category-max",
+      "status": 0,
+      "pass": true
+    },
+    {
+      "case": "P-category-min",
+      "status": 0,
+      "pass": true
+    },
+    {
+      "case": "P-category-null",
+      "status": 0,
+      "pass": true
+    },
+    {
+      "case": "P-extreme-book-1",
+      "status": 0,
+      "pass": true
+    },
+    {
+      "case": "P-extreme-book-9007199254740991",
+      "status": 0,
+      "pass": true
+    },
+    {
+      "case": "P-extreme-category-1",
+      "status": 0,
+      "pass": true
+    },
+    {
+      "case": "P-extreme-category-9007199254740991",
+      "status": 0,
+      "pass": true
+    },
+    {
+      "case": "P-extreme-exact",
+      "status": 0,
+      "pass": true
+    },
+    {
+      "case": "P-lengths",
+      "status": 0,
+      "pass": true
+    },
+    {
+      "case": "SQL-runtime",
+      "status": 0,
+      "pass": true
+    },
+    {
+      "case": "SQL-setup-seed",
+      "status": 0,
+      "pass": true
+    },
+    {
+      "case": "SQL-unused-setup",
+      "status": 0,
+      "pass": true
+    },
+    {
+      "case": "T029-seed",
+      "status": 0,
+      "pass": true
+    }
+  ]
+}

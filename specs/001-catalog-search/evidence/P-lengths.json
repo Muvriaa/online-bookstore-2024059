@@ -1,0 +1,455 @@
+{
+  "id": "P-lengths",
+  "state": ".wrangler/catalog-sql-20261125",
+  "expected": "success",
+  "before": {
+    "command": "npx \"wrangler\" \"d1\" \"execute\" \"bookstore-db\" \"--local\" \"--persist-to\" \".wrangler/catalog-sql-20261125\" \"--command\" \"SELECT * FROM categories ORDER BY id; SELECT * FROM books ORDER BY id; SELECT name,seq FROM sqlite_sequence WHERE name IN ('books','categories') ORDER BY name;\" \"--json\"",
+    "status": 0,
+    "stdout": "[\n  {\n    \"results\": [\n      {\n        \"id\": 1,\n        \"name\": \"Databases\"\n      },\n      {\n        \"id\": 2,\n        \"name\": \"Artificial Intelligence\"\n      },\n      {\n        \"id\": 3,\n        \"name\": \"Programming\"\n      },\n      {\n        \"id\": 4,\n        \"name\": \"Unused trigger fixture\"\n      },\n      {\n        \"id\": 5,\n        \"name\": \"x\"\n      },\n      {\n        \"id\": 6,\n        \"name\": \"x\"\n      },\n      {\n        \"id\": 7,\n        \"name\": \"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\"\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [\n      {\n        \"id\": 1,\n        \"category_id\": 1,\n        \"isbn\": \"9780000000011\",\n        \"title\": \"SQL for Beginners\",\n        \"author\": \"A. Smith\",\n        \"description\": \"Learn relational databases and SQL fundamentals with practical exercises.\",\n        \"price_cents\": 1999,\n        \"stock\": 3\n      },\n      {\n        \"id\": 2,\n        \"category_id\": 1,\n        \"isbn\": \"9780000000012\",\n        \"title\": \"Database Design\",\n        \"author\": \"B. Lee\",\n        \"description\": \"Learn database normalization, primary keys, foreign keys, ER modeling, and transactions.\",\n        \"price_cents\": 2499,\n        \"stock\": 2\n      },\n      {\n        \"id\": 3,\n        \"category_id\": 2,\n        \"isbn\": \"9780000000013\",\n        \"title\": \"Introduction to AI\",\n        \"author\": \"C. Kim\",\n        \"description\": \"An accessible introduction to machine learning and artificial intelligence.\",\n        \"price_cents\": 2299,\n        \"stock\": 5\n      },\n      {\n        \"id\": 4,\n        \"category_id\": 2,\n        \"isbn\": \"9780000000014\",\n        \"title\": \"Practical RAG\",\n        \"author\": \"D. Chen\",\n        \"description\": \"Build semantic search systems with vector databases and large language models.\",\n        \"price_cents\": 2999,\n        \"stock\": 4\n      },\n      {\n        \"id\": 5,\n        \"category_id\": 3,\n        \"isbn\": \"9780000000015\",\n        \"title\": \"TypeScript Projects\",\n        \"author\": \"E. Brown\",\n        \"description\": \"Develop practical backend applications using TypeScript and APIs.\",\n        \"price_cents\": 2099,\n        \"stock\": 5\n      },\n      {\n        \"id\": 6,\n        \"category_id\": 1,\n        \"isbn\": \"9780000000016\",\n        \"title\": \"Distributed Data Systems\",\n        \"author\": \"F. Park\",\n        \"description\": \"Understand consistency, concurrency, transactions, and distributed database applications.\",\n        \"price_cents\": 3499,\n        \"stock\": 1\n      },\n      {\n        \"id\": 7,\n        \"category_id\": 1,\n        \"isbn\": \"9780000000084\",\n        \"title\": \"x\",\n        \"author\": \"x\",\n        \"description\": \"\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 8,\n        \"category_id\": 1,\n        \"isbn\": \"9780000000085\",\n        \"title\": \"x\",\n        \"author\": \"x\",\n        \"description\": \"\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 9,\n        \"category_id\": 1,\n        \"isbn\": \"9780000000086\",\n        \"title\": \"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\",\n        \"author\": \"éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé\",\n        \"description\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\n        \"price_cents\": 2147483647,\n        \"stock\": 2147483647\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [\n      {\n        \"name\": \"books\",\n        \"seq\": 9\n      },\n      {\n        \"name\": \"categories\",\n        \"seq\": 7\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  }\n]\n",
+    "stderr": "",
+    "data": [
+      {
+        "results": [
+          {
+            "id": 1,
+            "name": "Databases"
+          },
+          {
+            "id": 2,
+            "name": "Artificial Intelligence"
+          },
+          {
+            "id": 3,
+            "name": "Programming"
+          },
+          {
+            "id": 4,
+            "name": "Unused trigger fixture"
+          },
+          {
+            "id": 5,
+            "name": "x"
+          },
+          {
+            "id": 6,
+            "name": "x"
+          },
+          {
+            "id": 7,
+            "name": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      },
+      {
+        "results": [
+          {
+            "id": 1,
+            "category_id": 1,
+            "isbn": "9780000000011",
+            "title": "SQL for Beginners",
+            "author": "A. Smith",
+            "description": "Learn relational databases and SQL fundamentals with practical exercises.",
+            "price_cents": 1999,
+            "stock": 3
+          },
+          {
+            "id": 2,
+            "category_id": 1,
+            "isbn": "9780000000012",
+            "title": "Database Design",
+            "author": "B. Lee",
+            "description": "Learn database normalization, primary keys, foreign keys, ER modeling, and transactions.",
+            "price_cents": 2499,
+            "stock": 2
+          },
+          {
+            "id": 3,
+            "category_id": 2,
+            "isbn": "9780000000013",
+            "title": "Introduction to AI",
+            "author": "C. Kim",
+            "description": "An accessible introduction to machine learning and artificial intelligence.",
+            "price_cents": 2299,
+            "stock": 5
+          },
+          {
+            "id": 4,
+            "category_id": 2,
+            "isbn": "9780000000014",
+            "title": "Practical RAG",
+            "author": "D. Chen",
+            "description": "Build semantic search systems with vector databases and large language models.",
+            "price_cents": 2999,
+            "stock": 4
+          },
+          {
+            "id": 5,
+            "category_id": 3,
+            "isbn": "9780000000015",
+            "title": "TypeScript Projects",
+            "author": "E. Brown",
+            "description": "Develop practical backend applications using TypeScript and APIs.",
+            "price_cents": 2099,
+            "stock": 5
+          },
+          {
+            "id": 6,
+            "category_id": 1,
+            "isbn": "9780000000016",
+            "title": "Distributed Data Systems",
+            "author": "F. Park",
+            "description": "Understand consistency, concurrency, transactions, and distributed database applications.",
+            "price_cents": 3499,
+            "stock": 1
+          },
+          {
+            "id": 7,
+            "category_id": 1,
+            "isbn": "9780000000084",
+            "title": "x",
+            "author": "x",
+            "description": "",
+            "price_cents": 0,
+            "stock": 0
+          },
+          {
+            "id": 8,
+            "category_id": 1,
+            "isbn": "9780000000085",
+            "title": "x",
+            "author": "x",
+            "description": "",
+            "price_cents": 0,
+            "stock": 0
+          },
+          {
+            "id": 9,
+            "category_id": 1,
+            "isbn": "9780000000086",
+            "title": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+            "author": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+            "description": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "price_cents": 2147483647,
+            "stock": 2147483647
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      },
+      {
+        "results": [
+          {
+            "name": "books",
+            "seq": 9
+          },
+          {
+            "name": "categories",
+            "seq": 7
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      }
+    ]
+  },
+  "result": {
+    "command": "npx \"wrangler\" \"d1\" \"execute\" \"bookstore-db\" \"--local\" \"--persist-to\" \".wrangler/catalog-sql-20261125\" \"--command\" \"SELECT id,length(name) FROM categories ORDER BY id; SELECT id,isbn,length(title),length(author),length(description),price_cents,stock FROM books ORDER BY id\" \"--json\"",
+    "status": 0,
+    "stdout": "[\n  {\n    \"results\": [\n      {\n        \"id\": 1,\n        \"length(name)\": 9\n      },\n      {\n        \"id\": 2,\n        \"length(name)\": 23\n      },\n      {\n        \"id\": 3,\n        \"length(name)\": 11\n      },\n      {\n        \"id\": 4,\n        \"length(name)\": 22\n      },\n      {\n        \"id\": 5,\n        \"length(name)\": 1\n      },\n      {\n        \"id\": 6,\n        \"length(name)\": 1\n      },\n      {\n        \"id\": 7,\n        \"length(name)\": 100\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [\n      {\n        \"id\": 1,\n        \"isbn\": \"9780000000011\",\n        \"length(title)\": 17,\n        \"length(author)\": 8,\n        \"length(description)\": 73,\n        \"price_cents\": 1999,\n        \"stock\": 3\n      },\n      {\n        \"id\": 2,\n        \"isbn\": \"9780000000012\",\n        \"length(title)\": 15,\n        \"length(author)\": 6,\n        \"length(description)\": 88,\n        \"price_cents\": 2499,\n        \"stock\": 2\n      },\n      {\n        \"id\": 3,\n        \"isbn\": \"9780000000013\",\n        \"length(title)\": 18,\n        \"length(author)\": 6,\n        \"length(description)\": 75,\n        \"price_cents\": 2299,\n        \"stock\": 5\n      },\n      {\n        \"id\": 4,\n        \"isbn\": \"9780000000014\",\n        \"length(title)\": 13,\n        \"length(author)\": 7,\n        \"length(description)\": 78,\n        \"price_cents\": 2999,\n        \"stock\": 4\n      },\n      {\n        \"id\": 5,\n        \"isbn\": \"9780000000015\",\n        \"length(title)\": 19,\n        \"length(author)\": 8,\n        \"length(description)\": 65,\n        \"price_cents\": 2099,\n        \"stock\": 5\n      },\n      {\n        \"id\": 6,\n        \"isbn\": \"9780000000016\",\n        \"length(title)\": 24,\n        \"length(author)\": 7,\n        \"length(description)\": 89,\n        \"price_cents\": 3499,\n        \"stock\": 1\n      },\n      {\n        \"id\": 7,\n        \"isbn\": \"9780000000084\",\n        \"length(title)\": 1,\n        \"length(author)\": 1,\n        \"length(description)\": 0,\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 8,\n        \"isbn\": \"9780000000085\",\n        \"length(title)\": 1,\n        \"length(author)\": 1,\n        \"length(description)\": 0,\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 9,\n        \"isbn\": \"9780000000086\",\n        \"length(title)\": 200,\n        \"length(author)\": 200,\n        \"length(description)\": 2000,\n        \"price_cents\": 2147483647,\n        \"stock\": 2147483647\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  }\n]\n",
+    "stderr": "",
+    "data": [
+      {
+        "results": [
+          {
+            "id": 1,
+            "length(name)": 9
+          },
+          {
+            "id": 2,
+            "length(name)": 23
+          },
+          {
+            "id": 3,
+            "length(name)": 11
+          },
+          {
+            "id": 4,
+            "length(name)": 22
+          },
+          {
+            "id": 5,
+            "length(name)": 1
+          },
+          {
+            "id": 6,
+            "length(name)": 1
+          },
+          {
+            "id": 7,
+            "length(name)": 100
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      },
+      {
+        "results": [
+          {
+            "id": 1,
+            "isbn": "9780000000011",
+            "length(title)": 17,
+            "length(author)": 8,
+            "length(description)": 73,
+            "price_cents": 1999,
+            "stock": 3
+          },
+          {
+            "id": 2,
+            "isbn": "9780000000012",
+            "length(title)": 15,
+            "length(author)": 6,
+            "length(description)": 88,
+            "price_cents": 2499,
+            "stock": 2
+          },
+          {
+            "id": 3,
+            "isbn": "9780000000013",
+            "length(title)": 18,
+            "length(author)": 6,
+            "length(description)": 75,
+            "price_cents": 2299,
+            "stock": 5
+          },
+          {
+            "id": 4,
+            "isbn": "9780000000014",
+            "length(title)": 13,
+            "length(author)": 7,
+            "length(description)": 78,
+            "price_cents": 2999,
+            "stock": 4
+          },
+          {
+            "id": 5,
+            "isbn": "9780000000015",
+            "length(title)": 19,
+            "length(author)": 8,
+            "length(description)": 65,
+            "price_cents": 2099,
+            "stock": 5
+          },
+          {
+            "id": 6,
+            "isbn": "9780000000016",
+            "length(title)": 24,
+            "length(author)": 7,
+            "length(description)": 89,
+            "price_cents": 3499,
+            "stock": 1
+          },
+          {
+            "id": 7,
+            "isbn": "9780000000084",
+            "length(title)": 1,
+            "length(author)": 1,
+            "length(description)": 0,
+            "price_cents": 0,
+            "stock": 0
+          },
+          {
+            "id": 8,
+            "isbn": "9780000000085",
+            "length(title)": 1,
+            "length(author)": 1,
+            "length(description)": 0,
+            "price_cents": 0,
+            "stock": 0
+          },
+          {
+            "id": 9,
+            "isbn": "9780000000086",
+            "length(title)": 200,
+            "length(author)": 200,
+            "length(description)": 2000,
+            "price_cents": 2147483647,
+            "stock": 2147483647
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      }
+    ]
+  },
+  "after": {
+    "command": "npx \"wrangler\" \"d1\" \"execute\" \"bookstore-db\" \"--local\" \"--persist-to\" \".wrangler/catalog-sql-20261125\" \"--command\" \"SELECT * FROM categories ORDER BY id; SELECT * FROM books ORDER BY id; SELECT name,seq FROM sqlite_sequence WHERE name IN ('books','categories') ORDER BY name;\" \"--json\"",
+    "status": 0,
+    "stdout": "[\n  {\n    \"results\": [\n      {\n        \"id\": 1,\n        \"name\": \"Databases\"\n      },\n      {\n        \"id\": 2,\n        \"name\": \"Artificial Intelligence\"\n      },\n      {\n        \"id\": 3,\n        \"name\": \"Programming\"\n      },\n      {\n        \"id\": 4,\n        \"name\": \"Unused trigger fixture\"\n      },\n      {\n        \"id\": 5,\n        \"name\": \"x\"\n      },\n      {\n        \"id\": 6,\n        \"name\": \"x\"\n      },\n      {\n        \"id\": 7,\n        \"name\": \"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\"\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [\n      {\n        \"id\": 1,\n        \"category_id\": 1,\n        \"isbn\": \"9780000000011\",\n        \"title\": \"SQL for Beginners\",\n        \"author\": \"A. Smith\",\n        \"description\": \"Learn relational databases and SQL fundamentals with practical exercises.\",\n        \"price_cents\": 1999,\n        \"stock\": 3\n      },\n      {\n        \"id\": 2,\n        \"category_id\": 1,\n        \"isbn\": \"9780000000012\",\n        \"title\": \"Database Design\",\n        \"author\": \"B. Lee\",\n        \"description\": \"Learn database normalization, primary keys, foreign keys, ER modeling, and transactions.\",\n        \"price_cents\": 2499,\n        \"stock\": 2\n      },\n      {\n        \"id\": 3,\n        \"category_id\": 2,\n        \"isbn\": \"9780000000013\",\n        \"title\": \"Introduction to AI\",\n        \"author\": \"C. Kim\",\n        \"description\": \"An accessible introduction to machine learning and artificial intelligence.\",\n        \"price_cents\": 2299,\n        \"stock\": 5\n      },\n      {\n        \"id\": 4,\n        \"category_id\": 2,\n        \"isbn\": \"9780000000014\",\n        \"title\": \"Practical RAG\",\n        \"author\": \"D. Chen\",\n        \"description\": \"Build semantic search systems with vector databases and large language models.\",\n        \"price_cents\": 2999,\n        \"stock\": 4\n      },\n      {\n        \"id\": 5,\n        \"category_id\": 3,\n        \"isbn\": \"9780000000015\",\n        \"title\": \"TypeScript Projects\",\n        \"author\": \"E. Brown\",\n        \"description\": \"Develop practical backend applications using TypeScript and APIs.\",\n        \"price_cents\": 2099,\n        \"stock\": 5\n      },\n      {\n        \"id\": 6,\n        \"category_id\": 1,\n        \"isbn\": \"9780000000016\",\n        \"title\": \"Distributed Data Systems\",\n        \"author\": \"F. Park\",\n        \"description\": \"Understand consistency, concurrency, transactions, and distributed database applications.\",\n        \"price_cents\": 3499,\n        \"stock\": 1\n      },\n      {\n        \"id\": 7,\n        \"category_id\": 1,\n        \"isbn\": \"9780000000084\",\n        \"title\": \"x\",\n        \"author\": \"x\",\n        \"description\": \"\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 8,\n        \"category_id\": 1,\n        \"isbn\": \"9780000000085\",\n        \"title\": \"x\",\n        \"author\": \"x\",\n        \"description\": \"\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 9,\n        \"category_id\": 1,\n        \"isbn\": \"9780000000086\",\n        \"title\": \"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\",\n        \"author\": \"éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé\",\n        \"description\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\n        \"price_cents\": 2147483647,\n        \"stock\": 2147483647\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [\n      {\n        \"name\": \"books\",\n        \"seq\": 9\n      },\n      {\n        \"name\": \"categories\",\n        \"seq\": 7\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  }\n]\n",
+    "stderr": "",
+    "data": [
+      {
+        "results": [
+          {
+            "id": 1,
+            "name": "Databases"
+          },
+          {
+            "id": 2,
+            "name": "Artificial Intelligence"
+          },
+          {
+            "id": 3,
+            "name": "Programming"
+          },
+          {
+            "id": 4,
+            "name": "Unused trigger fixture"
+          },
+          {
+            "id": 5,
+            "name": "x"
+          },
+          {
+            "id": 6,
+            "name": "x"
+          },
+          {
+            "id": 7,
+            "name": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      },
+      {
+        "results": [
+          {
+            "id": 1,
+            "category_id": 1,
+            "isbn": "9780000000011",
+            "title": "SQL for Beginners",
+            "author": "A. Smith",
+            "description": "Learn relational databases and SQL fundamentals with practical exercises.",
+            "price_cents": 1999,
+            "stock": 3
+          },
+          {
+            "id": 2,
+            "category_id": 1,
+            "isbn": "9780000000012",
+            "title": "Database Design",
+            "author": "B. Lee",
+            "description": "Learn database normalization, primary keys, foreign keys, ER modeling, and transactions.",
+            "price_cents": 2499,
+            "stock": 2
+          },
+          {
+            "id": 3,
+            "category_id": 2,
+            "isbn": "9780000000013",
+            "title": "Introduction to AI",
+            "author": "C. Kim",
+            "description": "An accessible introduction to machine learning and artificial intelligence.",
+            "price_cents": 2299,
+            "stock": 5
+          },
+          {
+            "id": 4,
+            "category_id": 2,
+            "isbn": "9780000000014",
+            "title": "Practical RAG",
+            "author": "D. Chen",
+            "description": "Build semantic search systems with vector databases and large language models.",
+            "price_cents": 2999,
+            "stock": 4
+          },
+          {
+            "id": 5,
+            "category_id": 3,
+            "isbn": "9780000000015",
+            "title": "TypeScript Projects",
+            "author": "E. Brown",
+            "description": "Develop practical backend applications using TypeScript and APIs.",
+            "price_cents": 2099,
+            "stock": 5
+          },
+          {
+            "id": 6,
+            "category_id": 1,
+            "isbn": "9780000000016",
+            "title": "Distributed Data Systems",
+            "author": "F. Park",
+            "description": "Understand consistency, concurrency, transactions, and distributed database applications.",
+            "price_cents": 3499,
+            "stock": 1
+          },
+          {
+            "id": 7,
+            "category_id": 1,
+            "isbn": "9780000000084",
+            "title": "x",
+            "author": "x",
+            "description": "",
+            "price_cents": 0,
+            "stock": 0
+          },
+          {
+            "id": 8,
+            "category_id": 1,
+            "isbn": "9780000000085",
+            "title": "x",
+            "author": "x",
+            "description": "",
+            "price_cents": 0,
+            "stock": 0
+          },
+          {
+            "id": 9,
+            "category_id": 1,
+            "isbn": "9780000000086",
+            "title": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+            "author": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+            "description": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "price_cents": 2147483647,
+            "stock": 2147483647
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      },
+      {
+        "results": [
+          {
+            "name": "books",
+            "seq": 9
+          },
+          {
+            "name": "categories",
+            "seq": 7
+          }
+        ],
+        "success": true,
+        "meta": {
+          "duration": 0
+        }
+      }
+    ]
+  },
+  "pass": true
+}

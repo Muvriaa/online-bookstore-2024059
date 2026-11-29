@@ -1,0 +1,35 @@
+P-category-min PASS
+P-category-null PASS
+P-category-max PASS
+P-book-min PASS
+P-book-null PASS
+P-book-max PASS
+P-lengths PASS
+P-books-nonreuse-create PASS
+P-books-nonreuse-delete PASS
+P-books-nonreuse-recreate PASS
+P-categories-nonreuse-create PASS
+P-categories-nonreuse-delete PASS
+P-categories-nonreuse-recreate PASS
+P-extreme-category-1 PASS
+P-extreme-book-1 PASS
+P-extreme-category-9007199254740991 PASS
+P-extreme-book-9007199254740991 PASS
+P-extreme-exact PASS
+SQL-integrity FAIL
+file:///Users/ipatovamariia/Downloads/week15-online-bookstore-starter-template/tests/verify-local.mjs:12
+ const record={id,state,expected,before,result,after,pass,error};writeFileSync(out+'/'+id+'.json',JSON.stringify(record,null,2));console.log(id,pass?'PASS':'FAIL');if(!pass)throw new Error(error);return record;
+                                                                                                                                                                                   ^
+
+Error: Expected values to be strictly equal:
+
+1 !== 0
+
+    at runCase (file:///Users/ipatovamariia/Downloads/week15-online-bookstore-starter-template/tests/verify-local.mjs:12:180)
+    at file:///Users/ipatovamariia/Downloads/week15-online-bookstore-starter-template/tests/sql-cases.mjs:42:2
+    at ModuleJob.run (node:internal/modules/esm/module_job:345:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.20.0
+EXIT=1

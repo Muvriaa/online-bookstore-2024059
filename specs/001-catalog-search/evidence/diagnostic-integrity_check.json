@@ -1,0 +1,14 @@
+{
+  "state": ".wrangler/catalog-sql-20261125",
+  "result": {
+    "command": "npx \"wrangler\" \"d1\" \"execute\" \"bookstore-db\" \"--local\" \"--persist-to\" \".wrangler/catalog-sql-20261125\" \"--command\" \"PRAGMA integrity_check;\" \"--json\"",
+    "status": 1,
+    "stdout": "\n{\n  \"error\": {\n    \"text\": \"not authorized: SQLITE_AUTH\"\n  }\n}\n",
+    "stderr": "",
+    "data": {
+      "error": {
+        "text": "not authorized: SQLITE_AUTH"
+      }
+    }
+  }
+}
