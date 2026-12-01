@@ -1,0 +1,55 @@
+{
+  "command": [
+    "/Users/ipatovamariia/.nvm/versions/node/v22.20.0/bin/node",
+    "node_modules/wrangler/bin/wrangler.js",
+    "d1",
+    "execute",
+    "bookstore-db",
+    "--local",
+    "--persist-to",
+    ".wrangler/read-only-1796115311176-07d97d03",
+    "--command",
+    "CREATE TABLE categories (id INTEGER PRIMARY KEY AUTOINCREMENT CHECK(typeof(id)='integer' AND id BETWEEN 1 AND 9007199254740991), name TEXT NOT NULL CHECK(typeof(name)='text' AND instr(name,char(0))=0 AND length(name) BETWEEN 1 AND 100 AND name=trim(name,char(9,10,11,12,13,32,160,5760,8192,8193,8194,8195,8196,8197,8198,8199,8200,8201,8202,8232,8233,8239,8287,12288,65279))));\n-- statement-break\nCREATE TABLE books (\nid INTEGER PRIMARY KEY AUTOINCREMENT CHECK(typeof(id)='integer' AND id BETWEEN 1 AND 9007199254740991),\ncategory_id INTEGER NOT NULL REFERENCES categories(id) ON DELETE RESTRICT ON UPDATE RESTRICT CHECK(typeof(category_id)='integer' AND category_id BETWEEN 1 AND 9007199254740991),\nisbn TEXT NOT NULL UNIQUE CHECK(typeof(isbn)='text' AND instr(isbn,char(0))=0 AND length(isbn)=13 AND isbn NOT GLOB '*[^0-9]*'),\ntitle TEXT NOT NULL CHECK(typeof(title)='text' AND instr(title,char(0))=0 AND length(title) BETWEEN 1 AND 200 AND title=trim(title,char(9,10,11,12,13,32,160,5760,8192,8193,8194,8195,8196,8197,8198,8199,8200,8201,8202,8232,8233,8239,8287,12288,65279))),\nauthor TEXT NOT NULL CHECK(typeof(author)='text' AND instr(author,char(0))=0 AND length(author) BETWEEN 1 AND 200 AND author=trim(author,char(9,10,11,12,13,32,160,5760,8192,8193,8194,8195,8196,8197,8198,8199,8200,8201,8202,8232,8233,8239,8287,12288,65279))),\ndescription TEXT NOT NULL DEFAULT '' CHECK(typeof(description)='text' AND instr(description,char(0))=0 AND length(description) BETWEEN 0 AND 2000),\nprice_cents INTEGER NOT NULL CHECK(typeof(price_cents)='integer' AND price_cents BETWEEN 0 AND 2147483647),\nstock INTEGER NOT NULL CHECK(typeof(stock)='integer' AND stock BETWEEN 0 AND 2147483647)\n);\n-- statement-break\nCREATE INDEX books_category_id ON books(category_id);\n-- statement-break\nCREATE TRIGGER categories_immutable_id BEFORE UPDATE OF id ON categories WHEN NEW.id != OLD.id BEGIN SELECT RAISE(ABORT,'immutable category identity'); END;\n-- statement-break\nCREATE TRIGGER books_immutable_id BEFORE UPDATE OF id ON books WHEN NEW.id != OLD.id BEGIN SELECT RAISE(ABORT,'immutable book identity'); END;\n",
+    "--json"
+  ],
+  "status": 0,
+  "stdout": "[\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 1\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  }\n]\n",
+  "stderr": "",
+  "data": [
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 1
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    }
+  ]
+}

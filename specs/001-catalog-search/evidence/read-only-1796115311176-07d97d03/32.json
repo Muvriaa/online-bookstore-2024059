@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/Users/ipatovamariia/.nvm/versions/node/v22.20.0/bin/node",
+    "node_modules/wrangler/bin/wrangler.js",
+    "d1",
+    "execute",
+    "bookstore-db",
+    "--local",
+    "--persist-to",
+    ".wrangler/read-only-1796115311176-07d97d03",
+    "--command",
+    "UPDATE books SET title='' WHERE id=1",
+    "--json"
+  ],
+  "status": 1,
+  "stdout": "\n{\n  \"error\": {\n    \"text\": \"CHECK constraint failed: typeof(title)='text' AND instr(title,char(0))=0 AND length(title) BETWEEN 1 AND 200 AND title=trim(title,char(9,10,11,12,13,32,160,5760,8192,8193,8194,8195,8196,8197,8198,8199,8200,8201,8202,8232,8233,8239,8287,12288,65279)): SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_CHECK)\"\n  }\n}\n",
+  "stderr": "",
+  "data": {
+    "error": {
+      "text": "CHECK constraint failed: typeof(title)='text' AND instr(title,char(0))=0 AND length(title) BETWEEN 1 AND 200 AND title=trim(title,char(9,10,11,12,13,32,160,5760,8192,8193,8194,8195,8196,8197,8198,8199,8200,8201,8202,8232,8233,8239,8287,12288,65279)): SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_CHECK)"
+    }
+  }
+}

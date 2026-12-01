@@ -68,3 +68,9 @@ it('covers required omissions, defaults, affinity and every book text trim bound
  }
  await own.cleanup();
 });
+
+it('accepts zero price/stock and nonunique title and author with distinct ISBNs',async()=>{
+ const c:any=await db.prepare("INSERT INTO categories(name) VALUES ('Read-only integrity') RETURNING *").first();own.categories.add(c.id);
+ for(const isbn of ['9781000000901','9781000000902']){const b:any=await insertBook({...valid,category_id:c.id,isbn,title:'Shared',author:'Shared',price_cents:0,stock:0});own.books.add(b.id);expect(b).toMatchObject({isbn,title:'Shared',author:'Shared',price_cents:0,stock:0});}
+ await own.cleanup();
+});

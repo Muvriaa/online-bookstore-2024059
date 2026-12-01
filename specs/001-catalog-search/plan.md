@@ -1,102 +1,85 @@
-# Implementation Plan: Catalog and Search
+# Implementation Plan: Read-only Catalog and Search
 
-**Branch**: actual Git branch `main`; feature identifier `001-catalog-search` (no feature branch created) | **Date**: 2026-11-23 | **Spec**: [approved spec](spec.md)
-
-**Input**: specs/001-catalog-search/spec.md, including four approved clarifications of 2026-11-23. Planning only; no implementation or test evidence is claimed.
+**Date:** 2026-12-01 | **Actual Git branch:** main | **Feature:** 001-catalog-search
+**Authority:** [spec.md](spec.md), approved 2026-12-01. **Gate:** T001–T013 approved together on 2026-12-01; execution evidence is recorded separately.
 
 ## Summary
 
-Add backend book/category CRUD, D1 relational persistence, ID-ordered browsing and literal ASCII-case-insensitive title/author search to the existing Worker. Use small routing, validation, database and error modules, prepared statements and database constraints. No ORM, UI, FTS, customers, orders, courses or other future entities.
+Adapt the existing working CRUD implementation rather than rebuild it. Keep read-only catalog browsing, literal ASCII-case-insensitive title/author search, pagination and relational integrity. Disable every public book/category mutation path before considering the feature read-only. Preserve existing data and historical migrations. No purchases, UI, semantic search, RAG, remote operations or dependency upgrades.
 
 ## Technical Context
 
-**Language/Version**: TypeScript ^5.7.0 in package.json, strict ES2022 target; actual installed version not asserted.
-**Primary Dependencies**: existing Wrangler ^4.0.0, Vitest ^4.1.0, @cloudflare/vitest-plugin ^1.0.0; standard Worker Request/Response and configured DB binding. No new runtime dependency planned.
-**Storage**: Cloudflare D1 (SQLite semantics), existing bookstore-db / DB configuration in wrangler.jsonc.
-**Testing**: real npx vitest run through current Cloudflare plugin; local Wrangler SQL; npm run typecheck. All are future checks, currently Not verified.
-**Target Platform**: local Cloudflare Worker runtime; compatibility_date 2026-11-19.
-**Project Type**: API web service, one existing Worker.
-**Performance Goals**: none approved; no latency, throughput or dataset-size target invented.
-**Constraints**: local-only classroom mutations; no publicly exposed unauthenticated CRUD, remote deployment, remote migration, destructive reset, REPLACE writes, or protected/configuration file changes in this planning pass.
-**Scale/Scope**: two entities, six reference books, three seed categories; page default 20, max 100. No production scale promise.
+- TypeScript strict ES2022 Worker, existing Cloudflare D1 DB binding in wrangler.jsonc.
+- Existing Vitest/Cloudflare plugin, Wrangler and TypeScript toolchain; package.json ranges are not installed-version evidence.
+- No additional runtime packages, configuration edits or new service proposed.
+- Verification: npx vitest run, npm run typecheck, actual Wrangler d1 execute --local on new repository-local disposable state.
+- Dataset: required 45-book browse fixture plus focused search/integrity fixtures. No invented performance targets.
 
 ## Constitution Check
 
-[Constitution v1.0.0](../../.specify/memory/constitution.md). Pre-research and post-design gates:
+Spec approval is recorded; implementation approval is deliberately separate. Only spec metadata, plan.md and tasks.md are written in this planning pass. No code/data mutation, remote action, commit or push. Existing untracked docs/llm-wiki/raw/migrations/ is untouched. A single writer owns the three planning files. Actual tests are not claimed from source review or old evidence. Any required data-destructive schema change or substantive requirement conflict stops affected work.
 
-| Gate | Pre-research | Post-design |
+Pre-design and post-design checks pass for planning; implementation remains gated. Existing design companions contain superseded CRUD requirements and MUST NOT override spec.md. Do not use their old FR/SC numbers as current traceability.
+
+## Project Structure and Reuse Findings
+
+| Existing asset | Reuse / required adaptation |
+|---|---|
+| src/catalog/db.ts CatalogStore.books | Reuse prepared count/items queries, category join, identical search predicate, ID order and bounded BigInt offset; do not rewrite without failing evidence |
+| src/catalog/validation.ts pagination/searchQuery/textField | Reuse default 1/20, max 100, positive safe integer checks, duplicate-parameter checks, trim/code-point/NUL validation |
+| src/catalog/routes.ts | Currently exposes POST/PATCH/DELETE on books/categories; add early method rejection and eliminate their reachable mutation dispatch |
+| src/catalog/errors.ts, types.ts | Reuse existing sanitized error envelope and DB types |
+| src/index.ts | Preserve existing root/health/fallback; no unrelated router rewrite |
+| migrations/0001_catalog.sql | Reuse categories/books, FK, unique 13-digit ISBN, required text, integer/nonnegative checks; do not rewrite applied migration |
+| tests/helpers/catalog.ts | Reuse real D1 migration and snapshot helpers; setup must use direct fixture inserts, not HTTP writes |
+| tests/catalog.test.ts | Replace obsolete CRUD success scenarios with mutation rejection and read-only acceptance scenarios; preserve useful search/browse/error assertions |
+| tests/catalog-db.test.ts, catalog-validation.test.ts, catalog-extreme.test.ts, catalog-seed.test.ts | Reuse applicable integrity/query/seed regressions; old write-validator tests are legacy implementation checks, not new scope |
+| sql/seed.sql, data/books.sample.json | Preserve existing six-book sample, use separate 45-book test fixture rather than alter existing data |
+| tests/verify-local.mjs, verify-http.mjs, sql-cases.mjs | Inspect only before reuse: historical scripts contain hard-coded old state/evidence and CRUD lifecycle checks; do not execute unchanged |
+
+## Phase 0: Decisions and Risks
+
+1. Reuse SQL instr(lower(...),lower(?)) for literal substring matching, bound q twice. Verify ASCII-only behavior with Book/book and É/é in real D1; no Unicode folding or wildcard semantics.
+2. Reuse exact pagination calculation and same filters for count/items. Confirm 45 rows produce 20/20/5, and filtered pagination is applied after ordering.
+3. Reject mutation methods before body parsing or DB access. Existing 405 envelope is a conservative implementation choice, not a new business requirement. Retain existing read-only item/category GET compatibility without extending it; only GET /api/books is a required new-spec acceptance surface.
+4. Do not remove tables, rebuild data, reset sequences, rewrite historical migrations, or prune unrelated code merely to shrink scope. Unreachable legacy store helpers can remain; public mutation dispatch cannot.
+5. Existing schema has legacy upper limits (200-character title/author, 2,147,483,647 numeric maximum), normalization, description/category constraints and identity triggers absent from the new minimum rules. Preserve them without claiming them as newly approved requirements. If a required valid case needs those limits relaxed, stop for a specification/schema decision rather than destructive migration. The revised specification does not explicitly promise unbounded storage values.
+6. Old evidence proves only its historical scope. Do not overwrite it or rerun scripts into old persisted state. New proof gets a new evidence namespace.
+
+## Phase 1: Current Design and Contract
+
+This plan embeds the current design because this pass is limited to three files. research.md, data-model.md, contracts/api.md, quickstart.md and checklists/requirements.md remain historical and need a targeted alignment task before implementation tooling relies on them.
+
+### Data model
+
+Category has ID/name; Book has ID, category reference, ISBN, title, author, description, price_cents and stock. category_name is joined output, not stored duplication. A category may have many books; every book has one valid category. ISBN is unique, required and exactly 13 ASCII digits without checksum validation. Price/stock are required nonnegative integers. Title/author are required and nonblank, not unique. Enforce current constraints in real storage and test with direct D1 fixtures, never an added write API.
+
+### Read contract
+
+GET /api/books returns HTTP 200 with items, page, page_size and total. Each item exposes all fields in FR-008. Omitted q browses; q is one trimmed, NUL-free, 1–100-code-point literal title OR author substring. ASCII letters fold; all non-ASCII characters match exactly. Quotes, percent and underscore are literal. Description/category-name matches do not qualify. page/page_size default 1/20, positive safe integers, size at most 100. Invalid/repeated supported parameters return 400. Order IDs ascending before paging; out-of-range pages return empty items with actual total. Unexpected count/item DB failures use sanitized errors, not empty success.
+
+### Safe verification guide
+
+After task approval, first run existing tests/typecheck as baseline with repository-local caches/logs where supported. Update tests first; observe meaningful failures for exposed mutation routes and newly required coverage, not tooling failure. Apply existing migration only to a verified-unused repository-local persisted path. Use Wrangler --local explicitly for fixture inserts and integrity probes; never point at default/preserved state. Compare snapshots after every read and rejected invalid-data probe. Do not invoke old lifecycle/delete/reset scripts. Any cleanup must be confined to newly created, explicitly owned disposable fixtures; retained data stays untouched. Capture actual commands, exit codes and outputs; report failures honestly. Then run speckit-converge and obtain code/evidence review approval.
+
+## Traceability
+
+| Requirement / criterion | Planned implementation or retained component | Tasks |
 |---|---|---|
-| I Approved spec as sole requirements source | PASS: spec and four explicitly approved clarifications read | PASS: FR/SC traceability below; contract details realize requirements, not new business scope |
-| II Student approval, small feature | PASS: planning authorized | PASS: no tasks.md or implementation; future tasks require separate approval |
-| III Real verification, honest evidence | PASS: no results invented | PASS: runnable future guide; runtime assumptions labeled Not verified |
-| IV Data integrity first | PASS: constraints and atomicity are requirements | PASS: PK/FK/UNIQUE/CHECK/triggers, direct SQL and unchanged-snapshot verification designed |
-| V Single writer | PASS: initial git status clean; assigned feature directory ownership | PASS: edits only assigned specs subtree; existing metadata unchanged |
-| VI Separate requirements/code/wiki | PASS: approved spec is authority | PASS: no code/wiki/raw-source edits |
-| Security and boundaries | PASS: repository-only, no secrets needed | PASS: local-only validation instructions; no deployments or external writes |
+| FR-001 read-only; SC-007 | method guard, direct fixture setup, snapshots | T002–T004, T005, T007, T009 |
+| FR-002 browse; FR-008 representation | routes/books query and join | T005–T006 |
+| FR-003 OR/literal; FR-004 ASCII | bound instr/lower predicates | T007–T008 |
+| FR-005 query validation; SC-004 | existing searchQuery/textField | T007–T008, T009–T010 |
+| FR-006 pagination; FR-007 ordering; SC-001/003 | existing pagination/count/offset/items | T005–T006, T009–T010 |
+| FR-009 categories; FR-010 ISBN; FR-011 numeric; FR-012 text; FR-013 storage; SC-005/006 | existing schema plus real D1 tests | T003, T011–T012 |
+| FR-014 failures | existing error handler and failure injection | T011 |
+| SC-002 exact search IDs | focused search fixture | T007–T008, T012 |
+| US1 acceptance 1–5 | 45-book/default pages/empty/zero-stock | T005–T006 |
+| US2 acceptance 1–7 | title/author/both/case/exclusions/empty/paging | T007–T008 |
+| US3 acceptance 1–6 | default/bounds/invalid/beyond-last/filter-before-page | T009–T010 |
 
-Design gates pass, not implementation acceptance. Any runtime incompatibility revealing an unapproved rule blocks affected work pending clarification rather than silently changing this design.
+## Workflow and Completion
 
-## Project Structure
+Setup scripts resolved this feature with SPECIFY_FEATURE_NO_PERSIST=1; no metadata rewrites. No extensions.yml exists; no before/after plan/tasks hooks registered. Current branch is main (script output feature label 001-catalog-search is not a created branch). Tasks supersede old checked CRUD tasks; prior accepted evidence remains historical, not discarded or relabeled. No baseline tests or local SQL executed during this planning pass: reviewed source shows cleanup/mutation behavior and the mandatory task approval gate is the efficient next step.
 
-### Documentation (this feature)
-
-- [spec.md](spec.md): requirements and approved clarification record.
-- [plan.md](plan.md): this plan.
-- [research.md](research.md): decisions, alternatives and verification risks.
-- [data-model.md](data-model.md): stored-value constraints and seed contract.
-- [contracts/api.md](contracts/api.md): wire contract.
-- [quickstart.md](quickstart.md): future validation procedure.
-- tasks.md: later speckit-tasks output; intentionally not created now.
-
-### Source Code (repository root; planned, not created)
-
-	src/index.ts                existing entry; preserve health/root behavior
-	src/catalog/routes.ts       route/method dispatch and response composition
-	src/catalog/validation.ts   JSON, fields, text, ID and query validation
-	src/catalog/db.ts           parameterized queries and row mapping
-	src/catalog/errors.ts       stable public error envelopes
-	src/catalog/types.ts        entity and minimal DB binding types
-	migrations/0001_catalog.sql schema, constraints, category index, ID triggers
-	sql/seed.sql                exact reference fixture; categories first
-	tests/worker.test.ts        retain health, replace obsolete catalog-404 assertion
-	tests/catalog.test.ts       CRUD and API acceptance
-	tests/catalog-db.test.ts    actual D1 constraint checks
-	tests/catalog-validation.test.ts boundary validation
-
-**Structure Decision**: extend the single Worker, not a parallel backend. Current src/index.ts only implements health/root/404; current tests include health and a temporary catalog-404 expectation. The existing wrangler.jsonc DB binding and vitest.config.ts plugin remain the foundation. Do not rewrite configuration merely to introduce the feature. With tsconfig types: [], prefer narrowly scoped DB interfaces in src or already available compatible declarations; verify by typecheck rather than assuming a global D1Database type. Apply migrations in test setup against isolated test DB state using plugin-supported APIs verified in the installed version. Any needed out-of-scope configuration change requires permission first.
-
-## Execution Design
-
-1. Validate method/path, JSON media type and body, field whitelist and original JSON types before writes; trim only approved fields and count code points.
-2. Generate IDs only in DB. Insert or delete once; PATCH builds SET columns from a fixed whitelist and binds all values in one atomic UPDATE. Never read-merge-write or REPLACE. Constraints remain authoritative for conflicts, including races.
-3. Select books joined to categories for category_name. Search predicate is instr(lower(b.title), lower(?)) > 0 OR instr(lower(b.author), lower(?)) > 0, with the same bound q in both positions. Count and items use identical filters; items ORDER BY b.id ASC. No LIKE wildcards or description search.
-4. Compute offset with BigInt(page - 1) * BigInt(page_size), preserving exact parsed integers. Count first; if offset >= total, return empty items without binding an oversized offset. Otherwise convert the bounded offset safely for D1. Do not introduce a smaller page maximum.
-5. Map known constraint conflicts to 409, unexpected DB failures to sanitized 500; missing-resource mutations return 404. Failed PATCH cannot partially update fields. Reads never write. Consistency guarantee for paging is the spec's unchanged-dataset condition, not an invented cross-request snapshot guarantee.
-6. Build future seed only for a fresh dedicated local state. Plain category inserts precede six exact book inserts, explicit reference IDs retained. Conflicts fail visibly; no upsert/ignore/replace/reset. Verify actual local batch/seed behavior rather than assuming shell-level atomicity of a whole file.
-
-## Traceability and Verification Coverage
-
-| Requirement | Design location | Future evidence / success criteria |
-|---|---|---|
-| FR-001 | data-model; DB binding and joins | D1 rows, FK checks, restart; SC-001/005/006 |
-| FR-002 | API route matrix; routes module | Both complete CRUD lifecycles; SC-001/004 |
-| FR-003 | AUTOINCREMENT, ID triggers, whitelist and safe IDs | supplied/changed IDs rejected, generated deletion nonreuse; SC-001/004/005/006 |
-| FR-004 | book field checks in model/contract | null/type/length/ISBN/numeric boundaries, defaults; SC-004/005 |
-| FR-005 | category name model/contract | trimmed names, code points, duplicate names allowed; SC-001/004 |
-| FR-006 | FK RESTRICT, UNIQUE/CHECK, atomic PATCH | direct invalid inserts/updates, snapshot unchanged; SC-005 |
-| FR-007 | literal instr/lower predicate | exact SQL/smith IDs, description exclusion, quotes/%/_, dual match once; SC-003 |
-| FR-008 | query parser, BigInt offset, matching count | all six once, ordered pages, duplicates/boundaries/huge page; SC-002/004 |
-| FR-009 | error contract | 400/404/409/405/415/500 assertions; no leaks/false empty success; SC-004/007 |
-| FR-010 | unchanged health/root, read-only queries | retain health test, read snapshots, restart; SC-006/007 |
-
-SC-001–SC-007 all require actual future execution and recorded evidence; none is satisfied by this document alone.
-
-## Phase Outputs and Workflow
-
-Phase 0: research decisions resolved from approved design and inspected repository; runtime checks remain explicit verification work, not unanswered business requirements. Phase 1: model, contract and quickstart complete. setup-plan.sh was inspected, then run after copying the core template into the allowed plan path: this avoided its external mktemp branch. It resolved this feature and did not change feature.json. No extensions.yml exists, so neither before_plan nor after_plan hooks are registered. No agent-context/config update is authorized or needed.
-
-Next: generate tasks separately, show them to the student, and obtain approval before implementation. No commit in this pass.
-
-## Complexity Tracking
-
-No constitution violations or complexity exceptions. Direct D1 and four small responsibility modules are sufficient; no ORM, framework, historical-ID ledger or search service.
+Next: present all tasks together for one approval; then implement only those tasks. No implementation completion claim. No complexity exception or new infrastructure needed.

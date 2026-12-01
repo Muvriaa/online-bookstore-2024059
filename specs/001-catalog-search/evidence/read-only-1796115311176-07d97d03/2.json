@@ -1,0 +1,342 @@
+{
+  "command": [
+    "/Users/ipatovamariia/.nvm/versions/node/v22.20.0/bin/node",
+    "node_modules/wrangler/bin/wrangler.js",
+    "d1",
+    "execute",
+    "bookstore-db",
+    "--local",
+    "--persist-to",
+    ".wrangler/read-only-1796115311176-07d97d03",
+    "--command",
+    "INSERT INTO categories(id,name) VALUES (1,'CategoryOnly');INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (1,1,'9782000000001','Book É %_ quote''','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (2,1,'9782000000002','Other','book é','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (3,1,'9782000000003','Book','Book','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (4,1,'9782000000004','Volume 4','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (5,1,'9782000000005','Volume 5','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (6,1,'9782000000006','Volume 6','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (7,1,'9782000000007','Volume 7','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (8,1,'9782000000008','Volume 8','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (9,1,'9782000000009','Volume 9','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (10,1,'9782000000010','Volume 10','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (11,1,'9782000000011','Volume 11','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (12,1,'9782000000012','Volume 12','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (13,1,'9782000000013','Volume 13','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (14,1,'9782000000014','Volume 14','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (15,1,'9782000000015','Volume 15','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (16,1,'9782000000016','Volume 16','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (17,1,'9782000000017','Volume 17','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (18,1,'9782000000018','Volume 18','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (19,1,'9782000000019','Volume 19','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (20,1,'9782000000020','Volume 20','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (21,1,'9782000000021','Volume 21','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (22,1,'9782000000022','Volume 22','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (23,1,'9782000000023','Volume 23','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (24,1,'9782000000024','Volume 24','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (25,1,'9782000000025','Volume 25','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (26,1,'9782000000026','Volume 26','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (27,1,'9782000000027','Volume 27','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (28,1,'9782000000028','Volume 28','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (29,1,'9782000000029','Volume 29','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (30,1,'9782000000030','Volume 30','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (31,1,'9782000000031','Volume 31','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (32,1,'9782000000032','Volume 32','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (33,1,'9782000000033','Volume 33','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (34,1,'9782000000034','Volume 34','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (35,1,'9782000000035','Volume 35','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (36,1,'9782000000036','Volume 36','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (37,1,'9782000000037','Volume 37','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (38,1,'9782000000038','Volume 38','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (39,1,'9782000000039','Volume 39','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (40,1,'9782000000040','Volume 40','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (41,1,'9782000000041','Volume 41','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (42,1,'9782000000042','Volume 42','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (43,1,'9782000000043','Volume 43','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (44,1,'9782000000044','Volume 44','Writer','DescriptionOnly',0,0);INSERT INTO books(id,category_id,isbn,title,author,description,price_cents,stock) VALUES (45,1,'9782000000045','Volume 45','Writer','DescriptionOnly',0,0);",
+    "--json"
+  ],
+  "status": 0,
+  "stdout": "[\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 1\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 1\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  }\n]\n",
+  "stderr": "",
+  "data": [
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 1
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 1
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    }
+  ]
+}

@@ -1,124 +1,62 @@
-import { beforeAll, expect, it } from 'vitest';
+import { beforeAll, afterEach, expect, it, vi } from 'vitest';
 import { exports } from 'cloudflare:workers';
 import schema from '../migrations/0001_catalog.sql?raw';
 import { db,migrate,snapshot,ownedFixtures } from './helpers/catalog';
+import { catalog } from '../src/catalog/routes';
 beforeAll(()=>migrate(schema.split('-- statement-break')));
 const own=ownedFixtures();
-async function api(path:string,method='GET',body?:unknown) {return exports.default.fetch('https://test/api/'+path,{method,...(body===undefined?{}:{headers:{'content-type':'application/json'},body:JSON.stringify(body)})});}
-it('category lifecycle, validation, unchanged failures and referenced deletion',async()=>{
- let r=await api('categories','POST',{name:'  Owned category  '});expect(r.status).toBe(201);const c:any=await r.json();own.categories.add(c.id);expect(c.name).toBe('Owned category');
- expect(await (await api('categories/'+c.id)).json()).toEqual(c);
- expect(await (await api('categories/'+c.id,'PATCH',{name:'Renamed'})).json()).toEqual({...c,name:'Renamed'});
- for(const body of [{},{id:null},{name:null},{name:' '},{name:1},{name:'x'.repeat(101)},{name:'valid',extra:true}]) {
-  const before=await snapshot();expect((await api('categories/'+c.id,'PATCH',body)).status).toBe(400);expect(await snapshot()).toEqual(before);
- }
- const b:any=await db.prepare("INSERT INTO books(category_id,isbn,title,author,price_cents,stock) VALUES (?,'9780000000099','Fixture','Verifier',0,0) RETURNING *").bind(c.id).first();own.books.add(b.id);
- const before=await snapshot();expect((await api('categories/'+c.id,'DELETE')).status).toBe(409);expect(await snapshot()).toEqual(before);
- await db.prepare('DELETE FROM books WHERE id=?').bind(b.id).run();own.books.delete(b.id);
- r=await api('categories/'+c.id,'DELETE');expect(r.status).toBe(204);expect(await r.text()).toBe('');own.categories.delete(c.id);expect((await api('categories/'+c.id)).status).toBe(404);
- expect((await api('categories','PUT')).status).toBe(405);expect((await api('categories/0')).status).toBe(400);await own.cleanup();
+afterEach(()=>own.cleanup());
+async function api(path:string) {return exports.default.fetch('https://test/api/'+path);}
+async function category(name='Fixture') {const c:any=await db.prepare('INSERT INTO categories(name) VALUES (?) RETURNING *').bind(name).first();own.categories.add(c.id);return c;}
+async function book(category_id:number, i:number, title='Book', author='Author',description='') {const b:any=await db.prepare('INSERT INTO books(category_id,isbn,title,author,description,price_cents,stock) VALUES (?,?,?,?,?,?,?) RETURNING *').bind(category_id,String(9781000000000+i),title,author,description,0,0).first();own.books.add(b.id);return b;}
+async function read(path:string,status=200) {const before=await snapshot();const response=await api(path);expect(response.status).toBe(status);const body:any=await response.json();expect(await snapshot()).toEqual(before);return body;}
+it('rejects all public mutations before parsing bodies or accessing storage',async()=>{
+ const c=await category();const b=await book(c.id,1);const prepare=vi.fn(()=>{throw new Error('storage accessed');});
+ for(const path of ['books','categories','books/'+b.id,'categories/'+c.id,'books/invalid'])for(const method of ['POST','PATCH','DELETE','PUT']){
+ const before=await snapshot();const init={method,headers:{'content-type':'application/json'},body:'{'};
+ const r=await exports.default.fetch('https://test/api/'+path,init);expect(r.status).toBe(405);expect((await r.json() as any).error.code).toBe('METHOD_NOT_ALLOWED');expect(await snapshot()).toEqual(before);
+ const response=await catalog(new Request('https://test/api/'+path,init),{DB:{prepare}} as any);expect(response!.status).toBe(405);
+ }expect(prepare).not.toHaveBeenCalled();
+});
+it('preserves item/category GET compatibility and missing/invalid IDs',async()=>{
+ const c=await category();const b=await book(c.id,2);
+ expect(await read('books/'+b.id)).toEqual({...b,category_name:c.name});expect(await read('categories/'+c.id)).toEqual(c);
+ expect((await read('categories?page_size=1')).items).toEqual([c]);
+ for(const path of ['books','categories']){expect((await read(path+'/0',400)).error.field).toBe('id');expect((await read(path+'/999999',404)).error.code).toBe('NOT_FOUND');}
 });
 
-it('book CRUD preserves fields and rejects conflicts atomically',async()=>{
- const c:any=await db.prepare("INSERT INTO categories(name) VALUES ('Book fixture') RETURNING *").first();own.categories.add(c.id);
- const body={category_id:c.id,isbn:'9780000000071',title:' Title ',author:'Author',price_cents:0,stock:0};
- let r=await api('books','POST',body);expect(r.status).toBe(201);const b:any=await r.json();own.books.add(b.id);expect(b).toEqual({...body,id:b.id,title:'Title',description:'',category_name:c.name});
- expect(await (await api('books/'+b.id)).json()).toEqual(b);
- expect(await (await api('books/'+b.id,'PATCH',{title:'Changed'})).json()).toEqual({...b,title:'Changed'});
- const other:any=await db.prepare("INSERT INTO books(category_id,isbn,title,author,price_cents,stock) VALUES (?,'9780000000072','Other','Author',0,0) RETURNING *").bind(c.id).first();own.books.add(other.id);
- for(const patch of [{title:'Must not persist',category_id:999999},{title:'Must not persist',isbn:other.isbn}]) {const before=await snapshot();expect((await api('books/'+b.id,'PATCH',patch)).status).toBe(409);expect(await snapshot()).toEqual(before);}
- for(const patch of [{id:null},{category_name:'bad'},{stock:'1'},{price_cents:1.5},{title:null},{description:null},{}]) {const before=await snapshot();expect((await api('books/'+b.id,'PATCH',patch)).status).toBe(400);expect(await snapshot()).toEqual(before);}
- expect((await api('books/'+b.id,'DELETE')).status).toBe(204);own.books.delete(b.id);expect((await api('books/'+b.id)).status).toBe(404);await own.cleanup();
-});
-
-it('browses joined records in exact ascending pages and preserves reads',async()=>{
- const c:any=await db.prepare("INSERT INTO categories(name) VALUES ('Browse fixture') RETURNING *").first();own.categories.add(c.id);
+it('US1 browses all 45 books as 20/20/5 with exact fields and unchanged reads',async()=>{
+ expect(await read('books')).toEqual({items:[],page:1,page_size:20,total:0});
+ const c=await category();const rows:any[]=[];for(let i=0;i<45;i++)rows.push(await book(c.id,100+i,'Book '+i));
  const ids:number[]=[];
- for(let i=0;i<6;i++){const b:any=await db.prepare('INSERT INTO books(category_id,isbn,title,author,price_cents,stock) VALUES (?,?,?,?,?,?) RETURNING *').bind(c.id,'978000000006'+i,'Browse '+i,'Author',i,0).first();own.books.add(b.id);ids.push(b.id);}
- const before=await snapshot();const found:number[]=[];
- for(let page=1;page<=3;page++){const r=await api('books?page_size=2&page='+page);expect(r.status).toBe(200);const data:any=await r.json();expect(data.total).toBe(6);found.push(...data.items.map((b:any)=>b.id));expect(data.items[0].category_name).toBe(c.name);}
- expect(found).toEqual(ids);expect((await (await api('books?page=9007199254740991&page_size=100')).json() as any).items).toEqual([]);expect(await snapshot()).toEqual(before);await own.cleanup();
- expect(await (await api('books')).json()).toEqual({items:[],page:1,page_size:20,total:0});
+ for(let page=1;page<=3;page++){const data=await read(page===1?'books':'books?page='+page);expect(data).toMatchObject({page,page_size:20,total:45});expect(data.items).toEqual(rows.slice((page-1)*20,page*20).map(b=>({...b,category_name:c.name})));expect(data.items).toHaveLength(page===3?5:20);ids.push(...data.items.map((b:any)=>b.id));}
+ expect(ids).toEqual(rows.map(b=>b.id));expect(new Set(ids).size).toBe(45);expect(rows.every(b=>b.stock===0)).toBe(true);
 });
 
-it('searches literal title or author exactly once with ASCII-only folding',async()=>{
- const c:any=await db.prepare("INSERT INTO categories(name) VALUES ('Search fixture') RETURNING *").first();own.categories.add(c.id);
- const rows:any[]=[];
- for(const [i,title,author,description] of [[0,"SQL %_ quote' Ä",'SQL Smith',''],[1,'Other','Writer','description-only']]) {const b:any=await db.prepare('INSERT INTO books(category_id,isbn,title,author,description,price_cents,stock) VALUES (?,?,?,?,?,?,?) RETURNING *').bind(c.id,'978000000005'+i,title,author,description,0,0).first();own.books.add(b.id);rows.push(b);}
- const before=await snapshot();
- for(const q of ['SQL',' sql ','smith','%','_',"'",'Ä']) {const data:any=await (await api('books?q='+encodeURIComponent(q))).json();expect(data.items.map((b:any)=>b.id)).toEqual([rows[0].id]);expect(data.total).toBe(1);}
- for(const q of ['ä','description-only',"' OR 1=1 --"]) expect((await (await api('books?q='+encodeURIComponent(q))).json() as any).items).toEqual([]);
- expect(await snapshot()).toEqual(before);
- expect((await api('books?q=')).status).toBe(400);expect((await api('books?q=a&q=b')).status).toBe(400);
- await api('books/'+rows[0].id,'PATCH',{title:'Updated',author:'New'});expect((await (await api('books?q=SQL')).json() as any).items).toEqual([]);
- await api('books/'+rows[0].id,'DELETE');own.books.delete(rows[0].id);expect((await (await api('books?q=Updated')).json() as any).items).toEqual([]);await own.cleanup();
+it('US2 searches title OR author once, ASCII-only, literal punctuation and filtered pages',async()=>{
+ const c=await category('CategoryOnly');const rows=[];
+ for(const [i,title,author,description] of [[0,"Book É %_ quote'",'Writer',''],[1,'Other','book é',''],[2,'Book','Book',''],[3,'Nothing','Nobody','DescriptionOnly']] as const)rows.push(await book(c.id,200+i,title,author,description));
+ for(const q of ['Book','book',' BOOK ']){const d=await read('books?q='+encodeURIComponent(q));expect(d.items.map((b:any)=>b.id)).toEqual(rows.slice(0,3).map(b=>b.id));expect(d.total).toBe(3);}
+ for(const [q,index]of [['É',0],['é',1],['%',0],['_',0],["'",0]] as const)expect((await read('books?q='+encodeURIComponent(q))).items.map((b:any)=>b.id)).toEqual([rows[index].id]);
+ for(const q of ['CategoryOnly','DescriptionOnly','unmatched',"' OR 1=1 --"])expect((await read('books?q='+encodeURIComponent(q))).items).toEqual([]);
+ for(let page=1;page<=4;page++){const d=await read('books?q=book&page_size=1&page='+page);expect(d.total).toBe(3);expect(d.items.map((b:any)=>b.id)).toEqual(page<4?[rows[page-1].id]:[]);}
+ for(const q of ['', ' ', '\0','x'.repeat(101)])expect((await read('books?q='+encodeURIComponent(q),400)).error.field).toBe('q');
+ await read('books?q=a&q=b',400);expect((await read('books?q='+ 'x'.repeat(100))).items).toEqual([]);
 });
 
-import { catalog } from '../src/catalog/routes';
-it('sanitizes read/count/write failures and exposes stable validation envelopes',async()=>{
- const broken:any={DB:{prepare(){throw new Error('SECRET SQL stack trace');}}};
- for(const path of ['books','categories','books/1','categories/1'])for(const method of ['GET','POST','PATCH','DELETE']) {
- const item=path.includes('/');if((item&&method==='POST')||(!item&&(method==='PATCH'||method==='DELETE')))continue;
- const body=path.startsWith('categories')?{name:'x'}:{category_id:1,isbn:'1234567890123',title:'x',author:'y',stock:0,price_cents:0};
- const response=await catalog(new Request('https://test/api/'+path,{method,...(['POST','PATCH'].includes(method)?{headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{})}),broken);
- expect(response!.status).toBe(500);expect(await response!.json()).toEqual({error:{code:'INTERNAL_ERROR',message:'The catalog service could not complete the request'}});
+it('US3 validates pagination and exact filtered ordering before slicing',async()=>{
+ const c=await category();const rows=[];for(let i=0;i<45;i++)rows.push(await book(c.id,300+i,i%2?'Other':'Needle'));
+ expect(await read('books?page_size=1')).toMatchObject({page:1,page_size:1,total:45,items:[{...rows[0],category_name:c.name}]});
+ expect((await read('books?page_size=100')).items.map((b:any)=>b.id)).toEqual(rows.map(b=>b.id));
+ for(const page of ['46','9007199254740991'])expect(await read('books?page='+page+'&page_size=100')).toMatchObject({items:[],total:45,page:Number(page),page_size:100});
+ for(const field of ['page','page_size'])for(const value of ['0','-1','1.5','abc','','9007199254740992','Infinity'])await read('books?'+field+'='+value,400);
+ for(const query of ['page_size=101','page=1&page=2','page_size=1&page_size=2'])await read('books?'+query,400);
+ const matches=rows.filter((_,i)=>i%2===0);const data=await read('books?q=needle&page=2&page_size=10');expect(data.total).toBe(23);expect(data.items.map((b:any)=>b.id)).toEqual(matches.slice(10,20).map(b=>b.id));
+});
+
+it('sanitizes prepare, count, item and individual read failures without empty success',async()=>{
+ for(const path of ['books','categories','books/1','categories/1'])for(const failAt of ['prepare','count','items']){
+ const before=await snapshot();const fake:any={DB:{prepare(){if(failAt==='prepare')throw new Error('SECRET SQL credential stack');return {bind(){return this;},async first(){if(failAt==='count'||path.includes('/'))throw new Error('SECRET count/read');return {total:1};},async all(){throw new Error('SECRET items');}};}}};
+ const response=await catalog(new Request('https://test/api/'+path),fake);expect(response!.status).toBe(500);expect(await response!.json()).toEqual({error:{code:'INTERNAL_ERROR',message:'The catalog service could not complete the request'}});expect(await snapshot()).toEqual(before);
  }
- for(const path of ['books','categories']) {
- const r=await api(path+'/0');expect(r.status).toBe(400);expect((await r.json() as any).error).toMatchObject({code:'VALIDATION_ERROR',field:'id'});
- expect((await api(path+'/999999')).status).toBe(404);
- const response=await exports.default.fetch('https://test/api/'+path,{method:'POST',body:'{}'});expect(response.status).toBe(415);
- }
-});
-
-it('covers category paging, identical patches, reassignment and rename joins',async()=>{
- const cats:any[]=[];
- for(let i=0;i<2;i++){const res=await api('categories','POST',{name:'Duplicate permitted'});expect(res.status).toBe(201);const c:any=await res.json();own.categories.add(c.id);cats.push(c);}
- const before=await snapshot();const list:any=await (await api('categories?page_size=1')).json();expect(list.items).toEqual([cats[0]]);expect(list.total).toBe(2);
- expect((await (await api('categories?page=9007199254740991&page_size=100')).json() as any).items).toEqual([]);expect(await snapshot()).toEqual(before);
- expect(await (await api('categories/'+cats[0].id,'PATCH',{name:cats[0].name})).json()).toEqual(cats[0]);
- const body={category_id:cats[0].id,isbn:'9780000000031',title:'Same',author:'Same',price_cents:0,stock:0};
- const b:any=await (await api('books','POST',body)).json();own.books.add(b.id);
- expect((await api('books','POST',body)).status).toBe(409);
- expect((await api('books','POST',{...body,isbn:'9780000000032',category_id:999999})).status).toBe(409);
- const changed:any=await (await api('books/'+b.id,'PATCH',{category_id:cats[1].id})).json();expect(changed.category_id).toBe(cats[1].id);expect(changed.id).toBe(b.id);
- await api('categories/'+cats[1].id,'PATCH',{name:'Renamed join'});expect((await (await api('books/'+b.id)).json() as any).category_name).toBe('Renamed join');
- for(const path of ['books','categories'])for(const query of ['page=0','page=1&page=2','page_size=101','page_size=2&page_size=3'])expect((await api(path+'?'+query)).status).toBe(400);
- for(const path of ['books','categories'])for(const method of ['POST','PATCH']){const target=method==='POST'?path:path+'/'+(path==='books'?b.id:cats[0].id);expect((await api(target,method,{...(path==='books'?body:{name:'valid'}),id:null})).status).toBe(400);}
- await own.cleanup();
-});
-
-it('returns exact conflict and malformed-body codes across catalog routes',async()=>{
- const c:any=await (await api('categories','POST',{name:'Error fixture'})).json();own.categories.add(c.id);
- const body={category_id:c.id,isbn:'9780000000021',title:'Error fixture',author:'Verifier',price_cents:0,stock:0};
- const b:any=await (await api('books','POST',body)).json();own.books.add(b.id);
- for(const [path,method,payload,code]of [['books','POST',body,'DUPLICATE_ISBN'],['books/'+b.id,'PATCH',{category_id:999999},'CATEGORY_NOT_FOUND'],['categories/'+c.id,'DELETE',undefined,'CATEGORY_IN_USE']] as const){const r=await api(path,method,payload);expect(r.status).toBe(409);expect((await r.json() as any).error.code).toBe(code);}
- for(const path of ['books','categories','books/'+b.id,'categories/'+c.id]){
- const method=path.includes('/')?'PATCH':'POST';
- const malformed=await exports.default.fetch('https://test/api/'+path,{method,headers:{'content-type':'application/json'},body:'{'});expect(malformed.status).toBe(400);expect((await malformed.json() as any).error.code).toBe('INVALID_JSON');
- const unsupported=await api(path,'PUT');expect(unsupported.status).toBe(405);expect((await unsupported.json() as any).error.code).toBe('METHOD_NOT_ALLOWED');
- }
- for(const path of ['books/999999','categories/999999'])for(const method of ['GET','PATCH','DELETE']){const r=await api(path,method,method==='PATCH'?(path.startsWith('books')?{title:'x'}:{name:'x'}):undefined);expect(r.status).toBe(404);expect((await r.json() as any).error.code).toBe('NOT_FOUND');}
- await own.cleanup();
-});
-
-it('never converts count or item-query failures into empty success',async()=>{
- for(const entity of ['books','categories'])for(const failAt of ['count','items']){
- const before=await snapshot();
- const fake:any={DB:{prepare(sql:string){return {bind(){return this;},async first(){if(failAt==='count')throw new Error('SECRET count failure');return {total:1};},async all(){throw new Error('SECRET item failure');}};}}};
- const response=await catalog(new Request('https://test/api/'+entity),fake);expect(response!.status).toBe(500);const body:any=await response!.json();expect(body.error.code).toBe('INTERNAL_ERROR');expect(JSON.stringify(body)).not.toContain('SECRET');expect(await snapshot()).toEqual(before);
- }
-});
-
-it('persists exact API text and numeric boundaries and nonreused book identities',async()=>{
- const c:any=await (await api('categories','POST',{name:'😀'.repeat(100)})).json();own.categories.add(c.id);
- const body={category_id:c.id,isbn:'1234567890123',title:'😀'.repeat(200),author:'é'.repeat(100),description:' '.repeat(2000),price_cents:2147483647,stock:2147483647};
- const response=await api('books','POST',body);expect(response.status).toBe(201);const b:any=await response.json();own.books.add(b.id);expect(b).toEqual({...body,id:b.id,category_name:c.name});
- await api('books/'+b.id,'DELETE');own.books.delete(b.id);
- const next:any=await (await api('books','POST',{...body,isbn:'1234567890124'})).json();own.books.add(next.id);expect(next.id).toBeGreaterThan(b.id);await own.cleanup();
-});
-
-it('search count and items share filters across pages and omit description matches',async()=>{
- const c:any=await db.prepare("INSERT INTO categories(name) VALUES ('Search page fixture') RETURNING *").first();own.categories.add(c.id);const ids:number[]=[];
- for(let i=0;i<3;i++){const b:any=await db.prepare('INSERT INTO books(category_id,isbn,title,author,description,price_cents,stock) VALUES (?,?,?,?,?,?,?) RETURNING *').bind(c.id,'978000000000'+i,i<2?'Needle '+i:'Other',i===0?'Needle':'Verifier','Needle',0,0).first();own.books.add(b.id);if(i<2)ids.push(b.id);}
- const before=await snapshot();for(let page=1;page<=3;page++){const data:any=await (await api('books?q=needle&page_size=1&page='+page)).json();expect(data.total).toBe(2);expect(data.items.map((b:any)=>b.id)).toEqual(page<=2?[ids[page-1]]:[]);}expect(await snapshot()).toEqual(before);await own.cleanup();
 });

@@ -1,147 +1,128 @@
 # Feature Specification: Catalog and Search
 
-**Feature Directory**: specs/001-catalog-search
-**Feature Branch**: Not created; specification directory is independent of branch.
-**Created**: 2026-11-23
-**Status**: Approved for planning
-**Approved**: 2026-11-23 — student approved the revised specification with recommended decisions.
-**Governance**: Approved constitution v1.0.0
-**Input**: CORE-01: Book Catalog with D1, CRUD, and a relational model, as clarified by the student. Backend CRUD for books/categories, browsing, basic title/author search, validation, and relational integrity. No visual administration interface.
+**Status:** Approved for planning
+**Approved:** 2026-12-01 — student approved the revised read-only scope replacing CRUD and retaining ASCII-only case-insensitive search; implementation tasks T001–T013 approved together on 2026-12-01.
+**Feature Directory:** specs/001-catalog-search
+**Created:** 2026-11-23
+**Revised:** 2026-12-01
+**Governance:** Approved constitution v1.0.0
+**Input:** Backend read-only catalog/search with the student-approved scope and ASCII-only search clarification. This approved revision replaces the previous CRUD specification; implementation requires separate task approval.
 
 ## User Scenarios & Testing
 
-### User Story 1 — Manage categories (Priority: P1)
+### User Story 1 — Browse books (P1)
 
-As a catalog maintainer, I want to create, retrieve, update, and delete categories through the backend API so that books can be organized consistently.
+As an API consumer, I want to browse the catalog so that I can discover available books without entering a search query.
 
-**Why this priority**: Categories establish the relational foundation for books.
-**Independent Test**: Complete a category lifecycle without creating any books.
+**Why this priority:** Browsing is the basic catalog discovery capability.
 
-**Acceptance Scenarios**:
-1. Creating a valid category returns HTTP 201 with a generated, stable ID.
-2. Listing categories and retrieving that category return HTTP 200 with its stored values.
-3. Updating its name returns HTTP 200; its ID remains unchanged.
-4. Deleting an unused category returns HTTP 204; subsequent retrieval returns HTTP 404.
-5. Deleting a category referenced by a book returns HTTP 409, preserving both records.
-6. Blank or invalid category names return HTTP 400 without changing stored data.
+**Independent test:** Request the catalog against a fixed dataset without supplying a search query.
 
-### User Story 2 — Manage books (Priority: P1)
+**Acceptance criteria:**
+1. Given 45 books, a request without search or pagination parameters returns the first 20 books in ascending book-ID order.
+2. Pages 1, 2, and 3 return 20, 20, and 5 books respectively.
+3. Across those pages, every book appears exactly once while the dataset remains unchanged.
+4. An empty catalog returns a successful response containing an empty list.
+5. Books with zero stock remain visible.
 
-As a catalog maintainer, I want backend CRUD operations for books so that the catalog can be maintained without editing application code.
+### User Story 2 — Search by title or author (P1)
 
-**Why this priority**: CRUD is required by CORE-01 and enables catalog maintenance.
-**Independent Test**: Create a category fixture, then create, retrieve, update, and delete a book.
+As an API consumer, I want one search input that searches titles and authors so that I can find relevant books without choosing a field.
 
-**Acceptance Scenarios**:
-1. Creating a valid book referencing an existing category returns HTTP 201 with a generated ID.
-2. Retrieving the book returns HTTP 200 and its stored fields.
-3. Updating selected fields returns HTTP 200, preserves its ID, and leaves omitted fields unchanged.
-4. Reassigning the book to another existing category succeeds.
-5. Creating or updating a book with a nonexistent category returns HTTP 409.
-6. Creating or updating a book to use another book’s ISBN returns HTTP 409.
-7. Deleting a book returns HTTP 204; subsequent retrieval returns HTTP 404, and it no longer appears in catalog or search results.
-8. A rejected update leaves all previously stored fields unchanged.
+**Why this priority:** Search provides targeted discovery.
 
-### User Story 3 — Browse the catalog (Priority: P1)
+**Independent test:** Compare returned book IDs against known title-only, author-only, both-field, and nonmatching fixtures.
 
-As a shopper, I want to browse stored books so that I can discover books for a later purchase.
+**Acceptance criteria:**
+1. A title match includes the book.
+2. An author match includes the book.
+3. A book matching both fields appears only once.
+4. Changing ASCII English letter case does not change the matching results: `Book` and `book` return identical results. Non-ASCII characters match exactly: `É` and `é` are not treated as equivalent.
+5. A description-only or category-name-only match does not include a book.
+6. No matches returns a successful response containing an empty list.
+7. Search results follow the same pagination and ID-ascending ordering as browsing.
 
-**Why this priority**: Browsing provides the basic catalog discovery journey.
-**Independent Test**: Browse a known dataset and compare returned IDs and values.
+### User Story 3 — Control result pages (P2)
 
-**Acceptance Scenarios**:
-1. With the six sample books loaded, all six are accessible exactly once across pages of an unchanged catalog.
-2. Results expose book ID, category ID/name, ISBN, title, author, description, price in integer cents, and stock.
-3. An empty catalog returns HTTP 200 with an empty list.
-4. Zero-stock books remain visible.
-5. Stored records and IDs survive an application restart.
+As an API consumer, I want predictable pagination so that I can retrieve a manageable number of results.
 
-### User Story 4 — Search title and author (Priority: P1)
+**Why this priority:** Pagination makes larger catalogs usable.
 
-As a shopper, I want basic title/author search so that I can find relevant books quickly.
+**Independent test:** Request different page numbers and sizes against an unchanged dataset.
 
-**Why this priority**: Search is the requested targeted discovery capability.
-**Independent Test**: Run known queries against fixed fixtures and compare exact result IDs.
-
-**Acceptance Scenarios**:
-1. SQL finds “SQL for Beginners”; smith finds the book by “A. Smith.”
-2. A query of “  sql  ” returns the same results as SQL.
-3. A literal substring match in title or author includes the book once, even if both fields match.
-4. A description-only match does not include the book.
-5. No matches returns HTTP 200 with an empty list.
-6. Quotes, %, and _ are literal input, not executable SQL or wildcard instructions.
-7. A successful title/author update is reflected in subsequent searches.
+**Acceptance criteria:**
+1. Page numbering begins at 1; omitted page defaults to 1.
+2. Omitted page size defaults to 20.
+3. Page sizes of 1 and 100 are accepted.
+4. Page size 101, zero, negative, fractional, and nonnumeric pagination values are rejected.
+5. A page beyond the available results returns a successful empty list.
+6. Pagination is applied after search filtering and ID-ascending ordering.
 
 ### Edge Cases
 
-Verification must cover malformed JSON, missing fields, explicit nulls, wrong types, blank strings, invalid IDs, duplicate ISBNs, missing categories, referenced-category deletion, empty updates, query boundaries, pagination boundaries, and database failures.
+- Empty catalog and searches with no matches.
+- A book matching both title and author.
+- Missing, blank, repeated, and oversized query parameters.
+- Literal quotes, `%`, and `_` in search text.
+- Pagination boundaries and pages beyond the result set.
+- Duplicate ISBNs, malformed ISBNs, and missing categories.
+- Negative or fractional price and stock values.
+- Storage failures must not be reported as successful empty results.
 
 ## Requirements
 
 ### Functional Requirements
 
-- **FR-001 — Persistence and relational model**: Books and categories MUST persist in D1. Each book MUST reference exactly one existing category; a category MAY contain multiple books.
-- **FR-002 — Backend CRUD surface**: /api/books supports create and list; /api/books/{id} supports retrieve, partial update, and delete. /api/categories supports create and list; /api/categories/{id} supports retrieve, partial update, and delete. Creation uses POST, reads GET, partial updates PATCH, and deletion DELETE. PUT/full replacement is outside this first version.
-- **FR-003 — Identity and updates**: IDs MUST be generated by the system, positive integers, unique, immutable, and not reused after deletion. Requests attempting to supply or change IDs MUST be rejected. PATCH MUST contain at least one recognized mutable field; unknown fields MUST be rejected.
-- **FR-004 — Book validation**: title and author are required strings, 1–200 Unicode code points after trimming. isbn is a required unique string of exactly 13 ASCII digits, without checksum verification for fictional course data. category_id is a required positive integer referencing an existing category. price_cents and stock are required integers from 0 through 2,147,483,647; numeric strings and fractions are rejected. description is an optional string of at most 2,000 Unicode code points, defaulting to an empty string on creation. Explicit null values are rejected for these fields. Titles and authors need not be unique.
-- **FR-005 — Category validation**: Category names MUST be strings containing 1–100 Unicode code points after trimming. Names need not be unique; category IDs establish identity.
-- **FR-006 — Integrity and atomicity**: Primary keys, foreign keys, ISBN uniqueness, required fields, and applicable value constraints MUST be enforced in the database as well as through API validation. Failed writes MUST leave existing data unchanged. Referenced-category deletion MUST be restricted, not cascaded.
-- **FR-007 — Basic search**: A single q parameter MUST match literal substrings in title OR author. Matching is ASCII case-insensitive; other characters match exactly. Basic SQL search is sufficient; FTS5 and full-text ranking are excluded.
-- **FR-008 — Query validation and pagination**: Omitted q means browse; supplied q must contain 1–100 Unicode code points after trimming. Blank, oversized, or repeated supported query parameters return HTTP 400. Both collection endpoints use page and page_size, defaulting to 1 and 20; maximum page size is 100. Pagination values must be positive integers; invalid values return HTTP 400. Results use ID-ascending order. Pages beyond available results return an empty list. Collection responses include items, page, page size, and total matching count.
-- **FR-009 — Errors**: HTTP 400 for malformed JSON, invalid IDs, and field/query validation errors; HTTP 404 for a well-formed ID identifying a missing resource; HTTP 409 for duplicate ISBN, missing referenced category, or referenced-category deletion; HTTP 405 for an unsupported method on a recognized endpoint; HTTP 415 for a write request body not supplied as JSON; HTTP 500 for unexpected database/service failure. Errors MUST expose a stable code and readable message, plus the relevant field for validation errors. They MUST NOT expose SQL, stack traces, credentials, or internal database details. Failures MUST NOT masquerade as successful empty results.
-- **FR-010 — Compatibility**: Reads MUST NOT change catalog data. Existing health behaviour MUST remain intact. Stable book IDs and relational constraints MUST support future references without implementing future features now.
+- **FR-001 — Read-only scope:** Provide a backend catalog/search API. Reads MUST NOT modify stored catalog data. This feature MUST NOT provide book or category mutation APIs.
+- **FR-002 — Catalog access:** `GET /api/books` MUST return catalog results. Omitting the search parameter MUST browse the catalog.
+- **FR-003 — Search:** One search parameter, `q`, MUST search title OR author using literal substring matching. Matching both fields MUST NOT duplicate a book. Description and category name MUST NOT be searched.
+- **FR-004 — Case handling:** Search MUST match ASCII English letters case-insensitively (`Book` matches `book`). Non-ASCII characters MUST match exactly. Unicode case folding and additional search behavior MUST NOT be introduced.
+- **FR-005 — Query validation:** Retain the existing convention: trim surrounding query whitespace; supplied `q` MUST contain 1–100 Unicode code points. Blank, oversized, repeated supported parameters, and query text containing U+0000 MUST return HTTP 400. Quotes, `%`, and `_` MUST be treated literally.
+- **FR-006 — Pagination:** Support `page` and `page_size`, defaulting to 1 and 20. Both MUST be positive safe integers; `page_size` MUST NOT exceed 100. Invalid values MUST return HTTP 400.
+- **FR-007 — Ordering:** Filter results first, order by book ID ascending, then paginate. A page beyond available results MUST return an empty list.
+- **FR-008 — Results:** Successful collection responses MUST include items, current page, page size, and total matching count. Book items MUST expose ID, category ID/name, ISBN, title, author, description, `price_cents`, and stock.
+- **FR-009 — Categories:** Categories MUST be stored in a separate table. Each book MUST reference exactly one existing category. One category MAY contain multiple books.
+- **FR-010 — ISBN:** ISBN MUST be required, unique, and a string of exactly 13 ASCII digits. Retain the existing decision not to require checksum validation.
+- **FR-011 — Numeric integrity:** `price_cents` and stock MUST be required nonnegative integers. Zero MUST be valid; negative and fractional values MUST be rejected.
+- **FR-012 — Required text:** Title and author MUST be required, nonblank strings. Neither MUST be unique; different books MAY share a title, author, or both.
+- **FR-013 — Stored-data integrity:** Required fields, ISBN uniqueness, valid category references, and numeric constraints MUST be enforced for stored data. Verification of these rules MUST NOT require adding a public write API.
+- **FR-014 — Failures:** Unexpected storage/service failures MUST return an error, not an empty success response. Errors MUST NOT expose credentials, SQL, stack traces, or internal database details.
 
 ### Key Entities
 
-- **Category**: ID, name; parent of zero or more books.
-- **Book**: ID, category reference, ISBN, title, author, description, price in cents, stock.
-
-Customers, orders, purchases, courses, and course-book relationships are not entities implemented by this feature.
+- **Book:** ID, category reference, ISBN, title, author, description, `price_cents`, stock.
+- **Category:** ID and name; associated with zero or more books.
 
 ## Success Criteria
 
 ### Measurable Outcomes
 
-- **SC-001**: Both entity types pass complete create/read/update/delete lifecycle tests.
-- **SC-002**: All six reference books are browsable without omissions or duplicates in an unchanged dataset.
-- **SC-003**: Every search fixture produces exactly the expected IDs.
-- **SC-004**: All invalid-input and conflict cases produce their specified status and error category.
-- **SC-005**: Invalid writes produce zero partial updates or orphaned relationships.
-- **SC-006**: Persisted records survive restart with unchanged IDs.
-- **SC-007**: Existing health tests and all feature acceptance tests pass with actual recorded evidence.
+- **SC-001:** All 45 books in the pagination fixture are retrievable exactly once across default-sized pages of an unchanged catalog.
+- **SC-002:** Every search fixture returns exactly the expected book IDs, with zero duplicate results.
+- **SC-003:** Every successful browse/search response is ordered by ascending book ID and contains no more than the requested page size.
+- **SC-004:** All specified invalid-query and pagination cases return HTTP 400.
+- **SC-005:** All tested duplicate ISBNs, malformed ISBNs, missing category references, missing required values, and negative/fractional numeric values are rejected.
+- **SC-006:** Valid records with zero price or stock, and distinct ISBNs sharing titles/authors, are accepted by the data constraints.
+- **SC-007:** Catalog data remains unchanged after every browse and search acceptance test.
 
-Verification requires real npx vitest run execution and local D1 SQL checks, including direct attempts to violate relational constraints. Results are currently **Not verified**.
+These are required outcomes, not claims that tests have run. Implementation and acceptance-test results are **Not verified**.
 
-## Clarifications
+## Scope and Exclusions
 
-### Session 2026-11-23 — approved before planning
+**Included:** Backend read-only catalog/search, pagination, deterministic ordering, separate categories, book/category integrity, and local verification.
 
-1. **Trimming and storage (FR-004/005/007/008)**: Use JavaScript `String.prototype.trim()` semantics for title, author, category name, and q. Store title, author, and category name trimmed; preserve description whitespace. Length limits count Unicode code points, not UTF-16 code units.
-2. **NUL (FR-004/005/006/008)**: Reject U+0000 in text fields and query text, including description, so database text-length checks cannot be bypassed by an embedded NUL.
-3. **Safe integers and large pages (FR-003/004/008)**: IDs (including category_id) and pagination values must be positive JavaScript safe integers (at most 9,007,199,254,740,991); the existing page_size maximum of 100 still applies. Calculate offsets exactly, including products beyond the safe-integer range, and return an empty page when the offset is beyond the matching results.
-4. **Enforcement boundary (FR-003/006)**: The database enforces stored-value integrity. Original JSON types and generated-ID-only creation are enforced by the API; SQLite affinity cannot establish the original JSON type. Automatically generated IDs are not reused after deletion. Explicit direct-SQL reuse of a deleted ID is unauthorized, not an additional database historical-ID ledger requirement.
+**Excluded:**
+- Storefront or administration UI.
+- Book/category creation, editing, or deletion APIs.
+- Customers, orders, purchases, and course tables.
+- Payment and shipping.
+- Semantic search, RAG, and relevance ranking.
+- Remote deployment.
 
-## Assumptions
+## Assumptions and Dependencies
 
-### Approved Decisions
-
-1. This phase is a local-only classroom implementation, with no publicly exposed unauthenticated mutation endpoints. If remote-accessible CRUD is required, authentication/authorization requirements must be specified before implementation.
-2. PATCH-only updates, restricted category deletion, unique ISBNs without checksum validation, non-unique category names, and the explicit field limits above are approved.
-3. The matching and pagination rules above are approved. Sample category names are: ID 1 “Databases,” ID 2 “Artificial Intelligence,” ID 3 “Programming.”
-
-### Scope Boundaries
-
-Included: API-focused CRUD for books/categories, D1 persistence, relational integrity, catalog browsing, basic search, validation, and tests.
-
-Excluded: visual storefront/admin interfaces; customers, orders, purchases, payments, shipping; courses and the University Textbook Store extension; FTS5, full-text ranking, semantic search; remote deployment or remote migrations by the agent.
-
-### Sources and Dependencies
-
-- .specify/memory/constitution.md: approved governance v1.0.0.
-- skills/bookstore-sdd/SKILL.md: course development workflow.
-- README.md: repository course guidance.
-- data/books.sample.json: six fictional reference books, not evidence of existing D1 records.
-- Student clarification on 2026-11-23: CORE-01 requires D1, CRUD, and a relational model.
-- Original lesson documents named in README.md were not available among inspected sources; full alignment with those originals is **Not verified**.
-
-Approval covers this specification and the decisions above, not implementation. Planning and task generation precede separate student approval of implementation tasks.
+- Verification uses controlled local fixtures; creating fixtures does not authorize a write API.
+- Cross-page consistency criteria assume the dataset does not change between requests.
+- Retained query conventions come from the existing specification, not new implementation assumptions.
+- This revision changes requirements only. It does not authorize code changes or implementation tasks.
+- Final specification approval was granted on 2026-12-01. Generated implementation tasks require separate approval before code changes.

@@ -1,0 +1,506 @@
+{
+  "command": [
+    "/Users/ipatovamariia/.nvm/versions/node/v22.20.0/bin/node",
+    "node_modules/wrangler/bin/wrangler.js",
+    "d1",
+    "execute",
+    "bookstore-db",
+    "--local",
+    "--persist-to",
+    ".wrangler/read-only-1796115311176-07d97d03",
+    "--command",
+    "SELECT * FROM categories ORDER BY id; SELECT * FROM books ORDER BY id; SELECT name,seq FROM sqlite_sequence WHERE name IN ('books','categories') ORDER BY name;",
+    "--json"
+  ],
+  "status": 0,
+  "stdout": "[\n  {\n    \"results\": [\n      {\n        \"id\": 1,\n        \"name\": \"CategoryOnly\"\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  },\n  {\n    \"results\": [\n      {\n        \"id\": 1,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000001\",\n        \"title\": \"Book É %_ quote'\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 2,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000002\",\n        \"title\": \"Other\",\n        \"author\": \"book é\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 3,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000003\",\n        \"title\": \"Book\",\n        \"author\": \"Book\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 4,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000004\",\n        \"title\": \"Volume 4\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 5,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000005\",\n        \"title\": \"Volume 5\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 6,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000006\",\n        \"title\": \"Volume 6\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 7,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000007\",\n        \"title\": \"Volume 7\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 8,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000008\",\n        \"title\": \"Volume 8\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 9,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000009\",\n        \"title\": \"Volume 9\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 10,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000010\",\n        \"title\": \"Volume 10\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 11,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000011\",\n        \"title\": \"Volume 11\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 12,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000012\",\n        \"title\": \"Volume 12\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 13,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000013\",\n        \"title\": \"Volume 13\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 14,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000014\",\n        \"title\": \"Volume 14\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 15,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000015\",\n        \"title\": \"Volume 15\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 16,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000016\",\n        \"title\": \"Volume 16\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 17,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000017\",\n        \"title\": \"Volume 17\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 18,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000018\",\n        \"title\": \"Volume 18\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 19,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000019\",\n        \"title\": \"Volume 19\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 20,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000020\",\n        \"title\": \"Volume 20\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 21,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000021\",\n        \"title\": \"Volume 21\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 22,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000022\",\n        \"title\": \"Volume 22\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 23,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000023\",\n        \"title\": \"Volume 23\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 24,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000024\",\n        \"title\": \"Volume 24\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 25,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000025\",\n        \"title\": \"Volume 25\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 26,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000026\",\n        \"title\": \"Volume 26\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 27,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000027\",\n        \"title\": \"Volume 27\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 28,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000028\",\n        \"title\": \"Volume 28\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 29,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000029\",\n        \"title\": \"Volume 29\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 30,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000030\",\n        \"title\": \"Volume 30\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 31,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000031\",\n        \"title\": \"Volume 31\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 32,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000032\",\n        \"title\": \"Volume 32\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 33,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000033\",\n        \"title\": \"Volume 33\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 34,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000034\",\n        \"title\": \"Volume 34\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 35,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000035\",\n        \"title\": \"Volume 35\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 36,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000036\",\n        \"title\": \"Volume 36\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 37,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000037\",\n        \"title\": \"Volume 37\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 38,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000038\",\n        \"title\": \"Volume 38\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 39,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000039\",\n        \"title\": \"Volume 39\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 40,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000040\",\n        \"title\": \"Volume 40\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 41,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000041\",\n        \"title\": \"Volume 41\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 42,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000042\",\n        \"title\": \"Volume 42\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 43,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000043\",\n        \"title\": \"Volume 43\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 44,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000044\",\n        \"title\": \"Volume 44\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      },\n      {\n        \"id\": 45,\n        \"category_id\": 1,\n        \"isbn\": \"9782000000045\",\n        \"title\": \"Volume 45\",\n        \"author\": \"Writer\",\n        \"description\": \"DescriptionOnly\",\n        \"price_cents\": 0,\n        \"stock\": 0\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 1\n    }\n  },\n  {\n    \"results\": [\n      {\n        \"name\": \"books\",\n        \"seq\": 45\n      },\n      {\n        \"name\": \"categories\",\n        \"seq\": 1\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  }\n]\n",
+  "stderr": "",
+  "data": [
+    {
+      "results": [
+        {
+          "id": 1,
+          "name": "CategoryOnly"
+        }
+      ],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    },
+    {
+      "results": [
+        {
+          "id": 1,
+          "category_id": 1,
+          "isbn": "9782000000001",
+          "title": "Book É %_ quote'",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 2,
+          "category_id": 1,
+          "isbn": "9782000000002",
+          "title": "Other",
+          "author": "book é",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 3,
+          "category_id": 1,
+          "isbn": "9782000000003",
+          "title": "Book",
+          "author": "Book",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 4,
+          "category_id": 1,
+          "isbn": "9782000000004",
+          "title": "Volume 4",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 5,
+          "category_id": 1,
+          "isbn": "9782000000005",
+          "title": "Volume 5",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 6,
+          "category_id": 1,
+          "isbn": "9782000000006",
+          "title": "Volume 6",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 7,
+          "category_id": 1,
+          "isbn": "9782000000007",
+          "title": "Volume 7",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 8,
+          "category_id": 1,
+          "isbn": "9782000000008",
+          "title": "Volume 8",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 9,
+          "category_id": 1,
+          "isbn": "9782000000009",
+          "title": "Volume 9",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 10,
+          "category_id": 1,
+          "isbn": "9782000000010",
+          "title": "Volume 10",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 11,
+          "category_id": 1,
+          "isbn": "9782000000011",
+          "title": "Volume 11",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 12,
+          "category_id": 1,
+          "isbn": "9782000000012",
+          "title": "Volume 12",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 13,
+          "category_id": 1,
+          "isbn": "9782000000013",
+          "title": "Volume 13",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 14,
+          "category_id": 1,
+          "isbn": "9782000000014",
+          "title": "Volume 14",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 15,
+          "category_id": 1,
+          "isbn": "9782000000015",
+          "title": "Volume 15",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 16,
+          "category_id": 1,
+          "isbn": "9782000000016",
+          "title": "Volume 16",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 17,
+          "category_id": 1,
+          "isbn": "9782000000017",
+          "title": "Volume 17",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 18,
+          "category_id": 1,
+          "isbn": "9782000000018",
+          "title": "Volume 18",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 19,
+          "category_id": 1,
+          "isbn": "9782000000019",
+          "title": "Volume 19",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 20,
+          "category_id": 1,
+          "isbn": "9782000000020",
+          "title": "Volume 20",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 21,
+          "category_id": 1,
+          "isbn": "9782000000021",
+          "title": "Volume 21",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 22,
+          "category_id": 1,
+          "isbn": "9782000000022",
+          "title": "Volume 22",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 23,
+          "category_id": 1,
+          "isbn": "9782000000023",
+          "title": "Volume 23",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 24,
+          "category_id": 1,
+          "isbn": "9782000000024",
+          "title": "Volume 24",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 25,
+          "category_id": 1,
+          "isbn": "9782000000025",
+          "title": "Volume 25",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 26,
+          "category_id": 1,
+          "isbn": "9782000000026",
+          "title": "Volume 26",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 27,
+          "category_id": 1,
+          "isbn": "9782000000027",
+          "title": "Volume 27",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 28,
+          "category_id": 1,
+          "isbn": "9782000000028",
+          "title": "Volume 28",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 29,
+          "category_id": 1,
+          "isbn": "9782000000029",
+          "title": "Volume 29",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 30,
+          "category_id": 1,
+          "isbn": "9782000000030",
+          "title": "Volume 30",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 31,
+          "category_id": 1,
+          "isbn": "9782000000031",
+          "title": "Volume 31",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 32,
+          "category_id": 1,
+          "isbn": "9782000000032",
+          "title": "Volume 32",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 33,
+          "category_id": 1,
+          "isbn": "9782000000033",
+          "title": "Volume 33",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 34,
+          "category_id": 1,
+          "isbn": "9782000000034",
+          "title": "Volume 34",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 35,
+          "category_id": 1,
+          "isbn": "9782000000035",
+          "title": "Volume 35",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 36,
+          "category_id": 1,
+          "isbn": "9782000000036",
+          "title": "Volume 36",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 37,
+          "category_id": 1,
+          "isbn": "9782000000037",
+          "title": "Volume 37",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 38,
+          "category_id": 1,
+          "isbn": "9782000000038",
+          "title": "Volume 38",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 39,
+          "category_id": 1,
+          "isbn": "9782000000039",
+          "title": "Volume 39",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 40,
+          "category_id": 1,
+          "isbn": "9782000000040",
+          "title": "Volume 40",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 41,
+          "category_id": 1,
+          "isbn": "9782000000041",
+          "title": "Volume 41",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 42,
+          "category_id": 1,
+          "isbn": "9782000000042",
+          "title": "Volume 42",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 43,
+          "category_id": 1,
+          "isbn": "9782000000043",
+          "title": "Volume 43",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 44,
+          "category_id": 1,
+          "isbn": "9782000000044",
+          "title": "Volume 44",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        },
+        {
+          "id": 45,
+          "category_id": 1,
+          "isbn": "9782000000045",
+          "title": "Volume 45",
+          "author": "Writer",
+          "description": "DescriptionOnly",
+          "price_cents": 0,
+          "stock": 0
+        }
+      ],
+      "success": true,
+      "meta": {
+        "duration": 1
+      }
+    },
+    {
+      "results": [
+        {
+          "name": "books",
+          "seq": 45
+        },
+        {
+          "name": "categories",
+          "seq": 1
+        }
+      ],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    }
+  ]
+}

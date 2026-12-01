@@ -25,7 +25,7 @@
 ## Feature Readiness
 
 - [x] Functional requirements have acceptance scenarios or explicit verifiable rules.
-- [x] User scenarios cover CRUD, browsing, and search.
+- [x] User scenarios cover read-only browsing, search, and pagination.
 - [x] Measurable outcomes are defined; achievement is Not verified.
 - [ ] No implementation details leak into specification.
 
@@ -33,4 +33,4 @@
 
 The two generic technology-neutral checklist items are intentionally unmet: the student explicitly approved D1, basic SQL search, API endpoints/methods, and HTTP behaviours as course/API requirements. Do not remove these approved constraints automatically. Implementation algorithms and code are not specified.
 
-All three decision groups were approved on 2026-11-23. Ready for planning within the approved scope. No code, tests, migrations, or seed SQL have been implemented or executed as part of specification approval. Original course-source alignment remains Not verified beyond repository guidance and the student-provided CORE-01 correction.
+Revised read-only specification and T001–T013 were approved on 2026-12-01. The two generic API-neutrality exceptions remain visible; the student explicitly authorized proceeding with these tasks. No code, tests, migrations, or seed SQL have been implemented or executed as part of specification approval. Original course-source alignment remains Not verified beyond repository guidance and the student-provided CORE-01 correction.

@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/Users/ipatovamariia/.nvm/versions/node/v22.20.0/bin/node",
+    "node_modules/wrangler/bin/wrangler.js",
+    "d1",
+    "execute",
+    "bookstore-db",
+    "--local",
+    "--persist-to",
+    ".wrangler/read-only-1796115311176-07d97d03",
+    "--command",
+    "UPDATE books SET author=NULL WHERE id=1",
+    "--json"
+  ],
+  "status": 1,
+  "stdout": "\n{\n  \"error\": {\n    \"text\": \"NOT NULL constraint failed: books.author: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_NOTNULL)\"\n  }\n}\n",
+  "stderr": "",
+  "data": {
+    "error": {
+      "text": "NOT NULL constraint failed: books.author: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_NOTNULL)"
+    }
+  }
+}

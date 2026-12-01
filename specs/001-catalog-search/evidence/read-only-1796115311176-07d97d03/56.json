@@ -1,0 +1,88 @@
+{
+  "command": [
+    "/Users/ipatovamariia/.nvm/versions/node/v22.20.0/bin/node",
+    "node_modules/wrangler/bin/wrangler.js",
+    "d1",
+    "execute",
+    "bookstore-db",
+    "--local",
+    "--persist-to",
+    ".wrangler/read-only-1796115311176-07d97d03",
+    "--command",
+    "SELECT id FROM books ORDER BY id LIMIT 20 OFFSET 0",
+    "--json"
+  ],
+  "status": 0,
+  "stdout": "[\n  {\n    \"results\": [\n      {\n        \"id\": 1\n      },\n      {\n        \"id\": 2\n      },\n      {\n        \"id\": 3\n      },\n      {\n        \"id\": 4\n      },\n      {\n        \"id\": 5\n      },\n      {\n        \"id\": 6\n      },\n      {\n        \"id\": 7\n      },\n      {\n        \"id\": 8\n      },\n      {\n        \"id\": 9\n      },\n      {\n        \"id\": 10\n      },\n      {\n        \"id\": 11\n      },\n      {\n        \"id\": 12\n      },\n      {\n        \"id\": 13\n      },\n      {\n        \"id\": 14\n      },\n      {\n        \"id\": 15\n      },\n      {\n        \"id\": 16\n      },\n      {\n        \"id\": 17\n      },\n      {\n        \"id\": 18\n      },\n      {\n        \"id\": 19\n      },\n      {\n        \"id\": 20\n      }\n    ],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  }\n]\n",
+  "stderr": "",
+  "data": [
+    {
+      "results": [
+        {
+          "id": 1
+        },
+        {
+          "id": 2
+        },
+        {
+          "id": 3
+        },
+        {
+          "id": 4
+        },
+        {
+          "id": 5
+        },
+        {
+          "id": 6
+        },
+        {
+          "id": 7
+        },
+        {
+          "id": 8
+        },
+        {
+          "id": 9
+        },
+        {
+          "id": 10
+        },
+        {
+          "id": 11
+        },
+        {
+          "id": 12
+        },
+        {
+          "id": 13
+        },
+        {
+          "id": 14
+        },
+        {
+          "id": 15
+        },
+        {
+          "id": 16
+        },
+        {
+          "id": 17
+        },
+        {
+          "id": 18
+        },
+        {
+          "id": 19
+        },
+        {
+          "id": 20
+        }
+      ],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    }
+  ]
+}

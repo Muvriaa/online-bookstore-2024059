@@ -1,0 +1,77 @@
+{
+  "pass": true,
+  "state": ".wrangler/read-only-1796115311176-07d97d03",
+  "sqlCommands": 67,
+  "negativeCases": [
+    {
+      "id": "duplicate",
+      "pass": true
+    },
+    {
+      "id": "isbn_short",
+      "pass": true
+    },
+    {
+      "id": "isbn_long",
+      "pass": true
+    },
+    {
+      "id": "isbn_nondigit",
+      "pass": true
+    },
+    {
+      "id": "category_missing",
+      "pass": true
+    },
+    {
+      "id": "price_negative",
+      "pass": true
+    },
+    {
+      "id": "stock_negative",
+      "pass": true
+    },
+    {
+      "id": "price_fraction",
+      "pass": true
+    },
+    {
+      "id": "stock_fraction",
+      "pass": true
+    },
+    {
+      "id": "title_blank",
+      "pass": true
+    },
+    {
+      "id": "author_blank",
+      "pass": true
+    },
+    {
+      "id": "category_id_null",
+      "pass": true
+    },
+    {
+      "id": "isbn_null",
+      "pass": true
+    },
+    {
+      "id": "title_null",
+      "pass": true
+    },
+    {
+      "id": "author_null",
+      "pass": true
+    },
+    {
+      "id": "price_cents_null",
+      "pass": true
+    },
+    {
+      "id": "stock_null",
+      "pass": true
+    }
+  ],
+  "httpChecks": 47,
+  "fixtureBooks": 45
+}

@@ -1,0 +1,27 @@
+{
+  "command": [
+    "/Users/ipatovamariia/.nvm/versions/node/v22.20.0/bin/node",
+    "node_modules/wrangler/bin/wrangler.js",
+    "d1",
+    "execute",
+    "bookstore-db",
+    "--local",
+    "--persist-to",
+    ".wrangler/read-only-1796115311176-07d97d03",
+    "--command",
+    "SELECT id FROM books WHERE instr(lower(title),lower('CategoryOnly'))>0 OR instr(lower(author),lower('CategoryOnly'))>0 ORDER BY id",
+    "--json"
+  ],
+  "status": 0,
+  "stdout": "[\n  {\n    \"results\": [],\n    \"success\": true,\n    \"meta\": {\n      \"duration\": 0\n    }\n  }\n]\n",
+  "stderr": "",
+  "data": [
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "duration": 0
+      }
+    }
+  ]
+}
