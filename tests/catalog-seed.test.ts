@@ -1,11 +1,13 @@
 import { expect,it } from 'vitest';
 import schema from '../migrations/0001_catalog.sql?raw';
+import coreASchema from '../migrations/0002_purchase.sql?raw';
 import seed from '../sql/seed.sql?raw';
 import sample from '../data/books.sample.json';
 import { exports } from 'cloudflare:workers';
 import { db,migrate,snapshot } from './helpers/catalog';
 it('seeds exact reference rows and fails duplicates without overwriting',async()=>{
  await migrate(schema.split('-- statement-break'));
+ await migrate(coreASchema.split('-- statement-break'), '0002_purchase.sql');
  const statements=seed.split(';').map(s=>s.trim()).filter(Boolean);
  for(const sql of statements)await db.prepare(sql).run();
  expect((await snapshot()).books).toEqual(sample);

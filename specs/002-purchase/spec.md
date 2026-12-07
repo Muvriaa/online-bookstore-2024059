@@ -162,3 +162,29 @@ preserving 001-catalog-search's existing book-deletion behavior.
 Persist one pending version-1 order.created event containing
 order/customer identities, timestamp, item snapshots, and total.
 No dispatch or cleanup is included yet.
+
+
+## Session 2 Scope Amendment — CHG-COREA-001
+
+The professor's Session 2 requirements extend this feature with the following mandatory Core A outcomes.
+
+- **FR-014 — FTS5:** Provide FTS5-backed search with initial backfill and INSERT/UPDATE/DELETE synchronization while preserving the existing Catalog/Search behavior.
+- **FR-015 — React purchase flow:** Provide a minimal React PurchaseForm and OrderReceipt connected to the Worker API. Refresh inventory after successful purchase and expose loading/error states and same-request-key retry.
+- **FR-016 — Verification:** Produce automated acceptance evidence, twenty independent concurrency trials, required negative-control stock tests, direct local D1 verification, and traceability/convergence documentation.
+
+### Additional Acceptance Criteria
+
+- **AC-COREA-01:** FTS5 returns expected token-search results after initial backfill.
+- **AC-COREA-02:** Book INSERT, UPDATE, and DELETE operations keep the FTS5 index synchronized.
+- **AC-COREA-03:** A successful React purchase displays an order receipt and refreshed inventory.
+- **AC-COREA-04:** Reusing the same successful request key returns the original order without another stock decrement.
+- **AC-COREA-05:** Twenty independent competing-purchase trials never produce negative stock or duplicate committed purchases beyond available inventory.
+- **AC-COREA-06:** Negative-control evidence demonstrates the unsafe behavior being guarded against and the protected behavior with the required stock constraint.
+- **AC-COREA-07:** Direct D1 queries confirm orders, order_items, stock changes, and exactly one pending order event for a committed purchase.
+
+Durable Objects remain outside scope.
+
+
+## CHG-COREA-002 — Session 2 Contract Alignment
+
+The newer professor Session 2 requirements supersede the earlier multi-item purchase contract for Core A. The required API is POST /api/orders with customerId, bookId, qty, and requestKey. One logical purchase handles one book and quantity. Durable Objects remain excluded.

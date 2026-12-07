@@ -102,3 +102,19 @@ No extra stress campaign or unrelated verification. Test-only fault injection mu
 ## Complexity Tracking
 
 No constitutional exception. Narrow triggers provide the explicit failure semantics needed by the approved atomic batch; no additional infrastructure or lifecycle is justified.
+
+
+## Session 2 Required Scope Amendment
+
+CHG-COREA-001 supersedes the earlier exclusion of FTS5 and UI for this feature.
+
+The minimum Core A implementation now includes:
+
+- `migrations/0002_purchase.sql` for customers, orders, order_items, order_events, purchase integrity, FTS5, backfill, and synchronization triggers.
+- `src/purchase/` for validation, atomic purchase, idempotency, receipt generation, and outbox persistence.
+- existing catalog routing extended only as needed to expose FTS5 without breaking existing Catalog/Search behavior.
+- a minimal React + TypeScript interface for catalog/search, purchase submission, receipt display, inventory refresh, loading, and error states.
+- automated Core A tests, twenty concurrency trials, negative-control evidence, direct D1 verification, and traceability.
+
+Durable Objects are explicitly skipped.
+Remote migration and deployment remain outside this implementation phase.

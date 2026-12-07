@@ -18,6 +18,33 @@ export class CatalogStore {
         const items = p.offset >= BigInt(count.total) ? [] : (await this.db.prepare('SELECT b.*,c.name AS category_name FROM books b JOIN categories c ON c.id=b.category_id' + filter + ' ORDER BY b.id LIMIT ? OFFSET ?').bind(...values, p.page_size, Number(p.offset)).all()).results;
         return { items, page: p.page, page_size: p.page_size, total: count.total };
     }
+    async searchBooks(q: string, mode: "like" | "fts") {
+        if (mode === "fts") {
+            const books = (await this.db.prepare(`
+                SELECT b.*, c.name AS category_name
+                FROM books_fts
+                JOIN books b ON b.id = books_fts.rowid
+                JOIN categories c ON c.id = b.category_id
+                WHERE books_fts MATCH ?
+                ORDER BY b.id
+                LIMIT 10
+            `).bind(q).all()).results;
+            return { books };
+        }
+
+        const books = (await this.db.prepare(`
+            SELECT b.*, c.name AS category_name
+            FROM books b
+            JOIN categories c ON c.id = b.category_id
+            WHERE instr(lower(b.title), lower(?)) > 0
+               OR instr(lower(b.author), lower(?)) > 0
+            ORDER BY b.id
+            LIMIT 10
+        `).bind(q, q).all()).results;
+
+        return { books };
+    }
+
     async book(id: number) {
         const row = await this.db.prepare('SELECT b.*,c.name AS category_name FROM books b JOIN categories c ON c.id=b.category_id WHERE b.id=?').bind(id).first();
         if (!row) throw new CatalogError(404, 'NOT_FOUND', 'Book not found');

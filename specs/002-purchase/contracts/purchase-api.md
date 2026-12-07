@@ -52,3 +52,8 @@ Retain existing unsupported-method and JSON parsing conventions; no additional e
 ## Event boundary
 
 The transaction also persists exactly one event with stable id, order_id, type order.created, version 1, status pending, occurrence timestamp, and receipt-shaped immutable payload. It is inspected in local storage for acceptance evidence, not exposed through a new endpoint. No queue, publisher, consumer, dispatch, or cleanup contract exists in this feature.
+
+
+## Superseding Session 2 Contract
+
+For Core A implementation, use POST /api/orders with JSON fields customerId, bookId, qty, and requestKey. New purchase returns 201. Same key and same payload returns 200 with the same receipt and no second stock decrement. Same key with different payload returns 409.

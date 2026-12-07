@@ -26,7 +26,9 @@ export interface Statement {
 }
 export interface Database {
     prepare(sql: string): Statement;
+    batch(statements: Statement[]): Promise<unknown[]>;
 }
 export interface Env {
     DB: Database;
+    WRITES_ENABLED?: string;
 }

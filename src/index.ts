@@ -5,6 +5,7 @@
  * Purchases and other future features remain outside this Worker.
  */
 import { catalog } from './catalog/routes';
+import { purchase } from './purchase';
 import type { Env } from './catalog/types';
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
@@ -24,6 +25,9 @@ export default {
         { headers: { 'content-type': 'text/plain; charset=utf-8' } },
       );
     }
+
+    const purchaseResponse = await purchase(request, env);
+    if (purchaseResponse) return purchaseResponse;
 
     const response = await catalog(request, env);
     if (response) return response;
